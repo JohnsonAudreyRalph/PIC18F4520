@@ -1,0 +1,74 @@
+#include <18F4520.h>
+#fuses HS, NOWDT, NOPROTECT, NOLVP
+#use delay(clock=20000000)
+
+// Ð?nh nghia các chân k?t n?i 74HC595
+#define DS     PIN_D2   // Data
+#define SH_CP  PIN_D1   // Shift Clock
+#define ST_CP  PIN_D0   // Latch Clock
+
+// B?ng mã 7 do?n (chung Cathode)
+const unsigned int8 led7seg[10] = {
+   0x3F, // 0
+   0x06, // 1
+   0x5B, // 2
+   0x4F, // 3
+   0x66, // 4
+   0x6D, // 5
+   0x7D, // 6
+   0x07, // 7
+   0x7F, // 8
+   0x6F  // 9
+};
+
+// G?i 1 byte ra 74HC595
+void shiftOut595(unsigned int8 data) {
+   for(int i=0;i<8;i++) {
+      output_bit(DS, (data & (0x80>>i)) != 0); // l?y bit MSB tru?c
+      output_high(SH_CP);
+      delay_us(1);
+      output_low(SH_CP);
+   }
+}
+
+// G?i d? li?u d?n 2 con 74HC595
+// data1: d? li?u led7, data2: ch?n digit
+void out595(unsigned int8 data1, unsigned int8 data2) {
+   output_low(ST_CP);
+   shiftOut595(data2); // U3 di?u khi?n DIGIT
+   shiftOut595(data1); // U2 di?u khi?n SEGMENT
+   output_high(ST_CP);
+}
+
+// M?ng luu giá tr? 8 s? c?n hi?n th?
+unsigned int8 display_buffer[8] = {0,0,0,0,0,0,0,0};
+
+// Quét LED
+void led_scan() {
+   static int8 pos=0;
+   out595(led7seg[ display_buffer[pos] ], (1<<pos));
+   pos++;
+   if(pos>=8) pos=0;
+}
+
+void main() {
+   unsigned long number=0;
+
+   while(TRUE) {
+      // C?p nh?t s? d?m vào buffer
+      unsigned long temp = number;
+      for(int i=7;i>=0;i--) {
+         display_buffer[i] = temp % 10;
+         temp /= 10;
+      }
+
+      // Quét LED
+      led_scan();
+      delay_ms(2);  // di?u ch?nh t?c d? quét (nên <5ms)
+
+      // Tang s? d?m
+      number++;
+      if(number > 99999999) number = 0;
+   }
+}
+

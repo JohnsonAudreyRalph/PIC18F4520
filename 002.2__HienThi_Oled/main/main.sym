@@ -1,0 +1,94 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+005-00B MAIN.label_1
+00C-01F MAIN.label_2
+020     Oled_clear.page
+020     Oled_gotoxy.column
+020-021 Oled_print.str
+021     Oled_gotoxy.row
+021     Oled_clear.col
+022     Oled_clear.@SCRATCH1
+022     Oled_gotoxy.@SCRATCH1
+022     Oled_print.@SCRATCH1
+023     Oled_print_char.c
+023     Oled_write_command.command
+024     Oled_print_char.i
+025     Oled_print_char.@SCRATCH1
+026     Oled_write_data.data
+026     Oled_print_char.@SCRATCH2
+027-028 @MUL1616.P1
+027     @I2C_WRITEU_129.P2
+029-02A @MUL1616.P1
+02B     @MUL1616.@SCRATCH1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2
+FBB     CCP_2_LOW
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @READ_PACKED_MEMORY.P1
+FE1-FE2 @WRITE_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PROGRAM_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @READ_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  FONT.call
+000012  FONT.data
+0001F2  @I2C_WRITEU_129
+00020E  Oled_write_command
+00022C  Oled_init
+0002C2  Oled_write_data
+0002E2  Oled_clear
+000316  Oled_gotoxy
+00033E  @MUL1616
+00035E  Oled_print_char
+0003B6  Oled_print
+0003DE  MAIN
+0003DE  @cinit1
+0003FE  @cinit2
+
+Project Directory:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.2__HienThi_Oled\main\
+
+Project Files:
+    main.c                                                  [28-Sep-25 21:07  CRC=0886E292]
+    ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h [07-Mar-23 19:25  CRC=8D6FD5CE]
+    Lib_I2C__Oled.c                                         [28-Sep-25 21:07  CRC=A99F0DC7]
+
+Source signature=E934D3EE
+Program memory checksum=0000
+Hex file CRC=F66E
+
+Units:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.2__HienThi_Oled\main\main (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX32:      main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA

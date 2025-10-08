@@ -1,0 +1,10 @@
+ÀÄ001
+   ÀÄMAIN  0/58  Ram=3
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÃÄHC595_Init  0/20  Ram=0
+      ÃÄLED_SangDan_PhaiSangTrai  0/102  Ram=4
+      ³  ÃÄHC595_Outs  0/92  Ram=6
+      ³  ÀÄ@delay_ms1  0/38  Ram=1
+      ÃÄHC595_Outs  0/92  Ram=6
+      ÀÄ@delay_ms1  0/38  Ram=1

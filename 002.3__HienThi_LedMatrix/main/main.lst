@@ -1,0 +1,481 @@
+CCS PCH C Compiler, Version 5.115, 43599               29-Sep-25 14:44
+
+               Filename:   D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.3__HienThi_LedMatrix\main\main.lst
+
+               ROM used:   684 bytes (2%)
+                           Largest free fragment is 32084
+               RAM used:   5 (0%) at main() level
+                           17 (1%) worst case
+               Stack used: 3 locations
+               Stack size: 31
+
+*
+0000:  GOTO   023C
+.................... #include <18F4520.h>
+.................... //////////// Standard Header file for the PIC18F4520 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC18F4520
+0004:  CLRF   FF7
+0006:  ADDLW  14
+0008:  MOVWF  FF6
+000A:  MOVLW  00
+000C:  ADDWFC FF7,F
+000E:  TBLRD*+
+0010:  MOVF   FF5,W
+0012:  RETURN 0
+0014:  DATA 18,24
+0016:  DATA 42,42
+0018:  DATA 7E,42
+001A:  DATA 42,42
+001C:  DATA 7C,42
+001E:  DATA 42,7C
+0020:  DATA 42,42
+0022:  DATA 42,7C
+0024:  DATA 3C,42
+0026:  DATA 40,40
+0028:  DATA 40,40
+002A:  DATA 42,3C
+002C:  DATA 78,44
+002E:  DATA 42,42
+0030:  DATA 42,42
+0032:  DATA 44,78
+0034:  DATA 7E,40
+0036:  DATA 40,7C
+0038:  DATA 40,40
+003A:  DATA 40,7E
+003C:  DATA 7E,40
+003E:  DATA 40,7C
+0040:  DATA 40,40
+0042:  DATA 40,40
+0044:  DATA 3C,42
+0046:  DATA 40,40
+0048:  DATA 4E,42
+004A:  DATA 42,3C
+004C:  DATA 42,42
+004E:  DATA 42,7E
+0050:  DATA 42,42
+0052:  DATA 42,42
+0054:  DATA 3C,08
+0056:  DATA 08,08
+0058:  DATA 08,08
+005A:  DATA 08,3C
+005C:  DATA 1E,04
+005E:  DATA 04,04
+0060:  DATA 04,44
+0062:  DATA 44,38
+0064:  DATA 42,44
+0066:  DATA 48,70
+0068:  DATA 48,44
+006A:  DATA 42,42
+006C:  DATA 40,40
+006E:  DATA 40,40
+0070:  DATA 40,40
+0072:  DATA 40,7E
+0074:  DATA 42,66
+0076:  DATA 5A,5A
+0078:  DATA 42,42
+007A:  DATA 42,42
+007C:  DATA 42,62
+007E:  DATA 52,4A
+0080:  DATA 46,42
+0082:  DATA 42,42
+0084:  DATA 3C,42
+0086:  DATA 42,42
+0088:  DATA 42,42
+008A:  DATA 42,3C
+008C:  DATA 7C,42
+008E:  DATA 42,7C
+0090:  DATA 40,40
+0092:  DATA 40,40
+0094:  DATA 3C,42
+0096:  DATA 42,42
+0098:  DATA 4A,44
+009A:  DATA 3A,01
+009C:  DATA 7C,42
+009E:  DATA 42,7C
+00A0:  DATA 48,44
+00A2:  DATA 42,42
+00A4:  DATA 3C,42
+00A6:  DATA 40,3C
+00A8:  DATA 02,42
+00AA:  DATA 42,3C
+00AC:  DATA 7F,49
+00AE:  DATA 08,08
+00B0:  DATA 08,08
+00B2:  DATA 08,08
+00B4:  DATA 42,42
+00B6:  DATA 42,42
+00B8:  DATA 42,42
+00BA:  DATA 42,3C
+00BC:  DATA 42,42
+00BE:  DATA 42,42
+00C0:  DATA 42,24
+00C2:  DATA 24,18
+00C4:  DATA 42,42
+00C6:  DATA 42,5A
+00C8:  DATA 5A,5A
+00CA:  DATA 66,42
+00CC:  DATA 42,42
+00CE:  DATA 24,18
+00D0:  DATA 18,24
+00D2:  DATA 42,42
+00D4:  DATA 42,42
+00D6:  DATA 42,3C
+00D8:  DATA 08,08
+00DA:  DATA 08,08
+00DC:  DATA 7E,02
+00DE:  DATA 04,08
+00E0:  DATA 10,20
+00E2:  DATA 40,7E
+.................... 
+.................... #list
+.................... 
+.................... #use delay(crystal=20MHz)
+00E4:  CLRF   FEA
+00E6:  MOVLW  06
+00E8:  MOVWF  FE9
+00EA:  MOVF   FEF,W
+00EC:  BZ    0108
+00EE:  MOVLW  06
+00F0:  MOVWF  01
+00F2:  CLRF   00
+00F4:  DECFSZ 00,F
+00F6:  BRA    00F4
+00F8:  DECFSZ 01,F
+00FA:  BRA    00F2
+00FC:  MOVLW  7B
+00FE:  MOVWF  00
+0100:  DECFSZ 00,F
+0102:  BRA    0100
+0104:  DECFSZ FEF,F
+0106:  BRA    00EE
+0108:  RETURN 0
+.................... #include "Lib_MAX7219_LedMatrix.c"
+.................... #define DATA_PIN   PIN_C0
+.................... #define CLOCK_PIN  PIN_C1
+.................... #define LOAD_PIN   PIN_C2
+.................... 
+.................... #define NUM_DEVICES 3
+.................... 
+.................... void MAX7219_SendByte(int8 data) {
+....................    int8 i;
+....................    for (i = 0; i < 8; i++) {
+010A:  CLRF   10
+010C:  MOVF   10,W
+010E:  SUBLW  07
+0110:  BNC   014A
+....................       output_bit(DATA_PIN, bit_test(data, 7 - i));
+0112:  MOVLW  07
+0114:  BSF    FD8.0
+0116:  SUBFWB 10,W
+0118:  MOVWF  11
+011A:  MOVFF  0F,00
+011E:  MOVF   11,W
+0120:  MOVWF  01
+0122:  BZ    012C
+0124:  BCF    FD8.0
+0126:  RRCF   00,F
+0128:  DECFSZ 01,F
+012A:  BRA    0124
+012C:  BTFSC  00.0
+012E:  BRA    0134
+0130:  BCF    F8B.0
+0132:  BRA    0136
+0134:  BSF    F8B.0
+0136:  BCF    F94.0
+....................       output_high(CLOCK_PIN);
+0138:  BCF    F94.1
+013A:  BSF    F8B.1
+....................       delay_us(1);
+013C:  BRA    013E
+013E:  BRA    0140
+0140:  NOP   
+....................       output_low(CLOCK_PIN);
+0142:  BCF    F94.1
+0144:  BCF    F8B.1
+0146:  INCF   10,F
+0148:  BRA    010C
+....................    }
+014A:  RETURN 0
+.................... }
+.................... 
+.................... void MAX7219_SendCMDAll(int8 address, int8 data) {
+....................    int8 i;
+....................    output_low(LOAD_PIN);
+014C:  BCF    F94.2
+014E:  BCF    F8B.2
+....................    for (i = 0; i < NUM_DEVICES; i++) {
+0150:  CLRF   08
+0152:  MOVF   08,W
+0154:  SUBLW  02
+0156:  BNC   0168
+....................       MAX7219_SendByte(address);
+0158:  MOVFF  06,0F
+015C:  RCALL  010A
+....................       MAX7219_SendByte(data);
+015E:  MOVFF  07,0F
+0162:  RCALL  010A
+0164:  INCF   08,F
+0166:  BRA    0152
+....................    }
+....................    output_high(LOAD_PIN);
+0168:  BCF    F94.2
+016A:  BSF    F8B.2
+016C:  RETURN 0
+.................... }
+.................... 
+.................... void MAX7219_SendCMDSigle(int8 device, int8 address, int8 data) {
+....................    int8 i;
+....................    output_low(LOAD_PIN);
+*
+01B8:  BCF    F94.2
+01BA:  BCF    F8B.2
+....................    for (i = NUM_DEVICES; i >= 1; i--) {
+01BC:  MOVLW  03
+01BE:  MOVWF  0E
+01C0:  MOVF   0E,W
+01C2:  SUBLW  00
+01C4:  BC    01E6
+....................       if (i == device) {
+01C6:  MOVF   0B,W
+01C8:  SUBWF  0E,W
+01CA:  BNZ   01DA
+....................          MAX7219_SendByte(address);
+01CC:  MOVFF  0C,0F
+01D0:  RCALL  010A
+....................          MAX7219_SendByte(data);
+01D2:  MOVFF  0D,0F
+01D6:  RCALL  010A
+....................       } else {
+01D8:  BRA    01E2
+....................          MAX7219_SendByte(0x00);
+01DA:  CLRF   0F
+01DC:  RCALL  010A
+....................          MAX7219_SendByte(0x00);
+01DE:  CLRF   0F
+01E0:  RCALL  010A
+....................       }
+01E2:  DECF   0E,F
+01E4:  BRA    01C0
+....................    }
+....................    output_high(LOAD_PIN);
+01E6:  BCF    F94.2
+01E8:  BSF    F8B.2
+01EA:  GOTO   0236 (RETURN)
+.................... }
+.................... 
+.................... void MAX7219_init() {
+....................    MAX7219_SendCMDAll(0x0F, 0x00);
+*
+016E:  MOVLW  0F
+0170:  MOVWF  06
+0172:  CLRF   07
+0174:  RCALL  014C
+....................    MAX7219_SendCMDAll(0x0C, 0x01);
+0176:  MOVLW  0C
+0178:  MOVWF  06
+017A:  MOVLW  01
+017C:  MOVWF  07
+017E:  RCALL  014C
+....................    MAX7219_SendCMDAll(0x0B, 0x07);
+0180:  MOVLW  0B
+0182:  MOVWF  06
+0184:  MOVLW  07
+0186:  MOVWF  07
+0188:  RCALL  014C
+....................    MAX7219_SendCMDAll(0x09, 0x00);
+018A:  MOVLW  09
+018C:  MOVWF  06
+018E:  CLRF   07
+0190:  RCALL  014C
+....................    MAX7219_SendCMDAll(0x0A, 0x08);
+0192:  MOVLW  0A
+0194:  MOVWF  06
+0196:  MOVLW  08
+0198:  MOVWF  07
+019A:  RCALL  014C
+019C:  GOTO   025C (RETURN)
+.................... }
+.................... 
+.................... void MAX7219_ClearAll() {
+....................    int8 row;
+....................    for (row = 1; row <= 8; row++) {
+01A0:  MOVLW  01
+01A2:  MOVWF  05
+01A4:  MOVF   05,W
+01A6:  SUBLW  08
+01A8:  BNC   01B6
+....................       MAX7219_SendCMDAll(row, 0x00);
+01AA:  MOVFF  05,06
+01AE:  CLRF   07
+01B0:  RCALL  014C
+01B2:  INCF   05,F
+01B4:  BRA    01A4
+....................    }
+01B6:  RETURN 0
+.................... }
+.................... 
+.................... const int8 fontSet[26][8] = {
+....................    {0x18,0x24,0x42,0x42,0x7E,0x42,0x42,0x42}, // A
+....................    {0x7C,0x42,0x42,0x7C,0x42,0x42,0x42,0x7C}, // B
+....................    {0x3C,0x42,0x40,0x40,0x40,0x40,0x42,0x3C}, // C
+....................    {0x78,0x44,0x42,0x42,0x42,0x42,0x44,0x78}, // D
+....................    {0x7E,0x40,0x40,0x7C,0x40,0x40,0x40,0x7E}, // E
+....................    {0x7E,0x40,0x40,0x7C,0x40,0x40,0x40,0x40}, // F
+....................    {0x3C,0x42,0x40,0x40,0x4E,0x42,0x42,0x3C}, // G
+....................    {0x42,0x42,0x42,0x7E,0x42,0x42,0x42,0x42}, // H
+....................    {0x3C,0x08,0x08,0x08,0x08,0x08,0x08,0x3C}, // I
+....................    {0x1E,0x04,0x04,0x04,0x04,0x44,0x44,0x38}, // J
+....................    {0x42,0x44,0x48,0x70,0x48,0x44,0x42,0x42}, // K
+....................    {0x40,0x40,0x40,0x40,0x40,0x40,0x40,0x7E}, // L
+....................    {0x42,0x66,0x5A,0x5A,0x42,0x42,0x42,0x42}, // M
+....................    {0x42,0x62,0x52,0x4A,0x46,0x42,0x42,0x42}, // N
+....................    {0x3C,0x42,0x42,0x42,0x42,0x42,0x42,0x3C}, // O
+....................    {0x7C,0x42,0x42,0x7C,0x40,0x40,0x40,0x40}, // P
+....................    {0x3C,0x42,0x42,0x42,0x4A,0x44,0x3A,0x01}, // Q
+....................    {0x7C,0x42,0x42,0x7C,0x48,0x44,0x42,0x42}, // R
+....................    {0x3C,0x42,0x40,0x3C,0x02,0x42,0x42,0x3C}, // S
+....................    {0x7F,0x49,0x08,0x08,0x08,0x08,0x08,0x08}, // T
+....................    {0x42,0x42,0x42,0x42,0x42,0x42,0x42,0x3C}, // U
+....................    {0x42,0x42,0x42,0x42,0x42,0x24,0x24,0x18}, // V
+....................    {0x42,0x42,0x42,0x5A,0x5A,0x5A,0x66,0x42}, // W
+....................    {0x42,0x42,0x24,0x18,0x18,0x24,0x42,0x42}, // X
+....................    {0x42,0x42,0x42,0x3C,0x08,0x08,0x08,0x08}, // Y
+....................    {0x7E,0x02,0x04,0x08,0x10,0x20,0x40,0x7E}  // Z
+.................... };
+.................... 
+.................... void MAX7219_Show(int8 device, char letter) {
+....................    if (letter >= 'A' && letter <= 'Z') {
+*
+01EE:  MOVF   06,W
+01F0:  SUBLW  40
+01F2:  BC    023A
+01F4:  MOVF   06,W
+01F6:  SUBLW  5A
+01F8:  BNC   023A
+....................       int8 index = letter - 'A';
+01FA:  MOVLW  41
+01FC:  SUBWF  06,W
+01FE:  MOVWF  07
+....................       for (int8 row = 0; row < 8; row++) {
+0200:  CLRF   08
+0202:  MOVF   08,W
+0204:  SUBLW  07
+0206:  BNC   023A
+....................          MAX7219_SendCMDSigle(device, row + 1, fontSet[index][row]);
+0208:  MOVLW  01
+020A:  ADDWF  08,W
+020C:  MOVWF  09
+020E:  MOVF   07,W
+0210:  MULLW  08
+0212:  MOVF   FF3,W
+0214:  CLRF   0B
+0216:  MOVWF  0A
+0218:  CLRF   03
+021A:  MOVF   08,W
+021C:  ADDWF  0A,W
+021E:  MOVWF  01
+0220:  MOVF   0B,W
+0222:  ADDWFC 03,F
+0224:  MOVF   01,W
+0226:  RCALL  0004
+0228:  MOVWF  0A
+022A:  MOVFF  05,0B
+022E:  MOVFF  09,0C
+0232:  MOVWF  0D
+0234:  BRA    01B8
+0236:  INCF   08,F
+0238:  BRA    0202
+....................       }
+....................    }
+023A:  RETURN 0
+.................... }
+.................... 
+.................... 
+.................... void main() {
+023C:  CLRF   FF8
+023E:  BCF    FD0.7
+0240:  MOVF   FC1,W
+0242:  ANDLW  C0
+0244:  IORLW  0F
+0246:  MOVWF  FC1
+0248:  MOVLW  07
+024A:  MOVWF  FB4
+....................    delay_ms(500);
+024C:  MOVLW  02
+024E:  MOVWF  05
+0250:  MOVLW  FA
+0252:  MOVWF  06
+0254:  RCALL  00E4
+0256:  DECFSZ 05,F
+0258:  BRA    0250
+....................    MAX7219_init();
+025A:  BRA    016E
+....................    MAX7219_ClearAll();
+025C:  RCALL  01A0
+....................    delay_ms(500);
+025E:  MOVLW  02
+0260:  MOVWF  05
+0262:  MOVLW  FA
+0264:  MOVWF  06
+0266:  RCALL  00E4
+0268:  DECFSZ 05,F
+026A:  BRA    0262
+....................    while (TRUE) {
+....................       MAX7219_Show(1, 'Y');
+026C:  MOVLW  01
+026E:  MOVWF  05
+0270:  MOVLW  59
+0272:  MOVWF  06
+0274:  RCALL  01EE
+....................       MAX7219_Show(2, 'Z');
+0276:  MOVLW  02
+0278:  MOVWF  05
+027A:  MOVLW  5A
+027C:  MOVWF  06
+027E:  RCALL  01EE
+....................       MAX7219_Show(3, 'X');
+0280:  MOVLW  03
+0282:  MOVWF  05
+0284:  MOVLW  58
+0286:  MOVWF  06
+0288:  RCALL  01EE
+....................       delay_ms(2000);
+028A:  MOVLW  08
+028C:  MOVWF  05
+028E:  MOVLW  FA
+0290:  MOVWF  06
+0292:  RCALL  00E4
+0294:  DECFSZ 05,F
+0296:  BRA    028E
+....................       MAX7219_ClearAll();
+0298:  RCALL  01A0
+....................       delay_ms(500);
+029A:  MOVLW  02
+029C:  MOVWF  05
+029E:  MOVLW  FA
+02A0:  MOVWF  06
+02A2:  RCALL  00E4
+02A4:  DECFSZ 05,F
+02A6:  BRA    029E
+02A8:  BRA    026C
+....................    }
+.................... }
+02AA:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8700   CCP2C1 PBADEN LPT1OSC MCLR
+   Word  4: 0081   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C00F   NOPROTECT NOCPB NOCPD
+   Word  6: E00F   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 400F   NOEBTR NOEBTRB

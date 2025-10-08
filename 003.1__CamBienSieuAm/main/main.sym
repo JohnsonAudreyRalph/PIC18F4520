@@ -1,0 +1,144 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     LCD_ADDR
+005     lcd_total_rows
+006     lcd_total_columns
+007     new_row_request
+008     BACKLIGHT_LED
+009-00A MAIN.dist
+00B     lcd_backlight_led.bl
+00B-00C @PRINTF_LU_765.P1
+00B     @PSTRINGCN_765.P2
+00B     lcd_init.addr
+00B-00C get_distance_cm.t_count
+00C     lcd_init.col
+00C     @PSTRINGCN_765.@SCRATCH1
+00D-00E get_distance_cm.time_us
+00D     lcd_init.row
+00D     @PSTRINGCN_765.@SCRATCH2
+00D     @PRINTF_LU_765.@SCRATCH1
+00E     lcd_init.i
+00E     @PRINTF_LU_765.@SCRATCH2
+00F-010 get_distance_cm.distance
+00F     lcd_init.@SCRATCH1
+00F     @PRINTF_LU_765.@SCRATCH3
+010     @PRINTF_LU_765.@SCRATCH4
+011-012 @DIV1616.P1
+011-012 @ITOF.P2
+011-014 @SFTOI.P3
+011     pulse_in_high.pin
+011-014 @MULFF.P1
+011     @PRINTF_LU_765.@SCRATCH5
+012-013 pulse_in_high.time
+012     @PRINTF_LU_765.@SCRATCH6
+013-014 @DIV1616.P1
+013     @PRINTF_LU_765.@SCRATCH7
+014     @READBITA.P1
+014     LCD_PUTC.in_data
+014     @WRITEBITA.P1
+015-016 @READBITA.P1
+015     @delay_ms1.P2
+015-018 @MULFF.P3
+015     @WRITEBITA.P4
+015     lcd_gotoxy.x
+015     @DIV1616.@SCRATCH1
+016     lcd_gotoxy.y
+016-017 @WRITEBITA.P1
+017     lcd_gotoxy.row
+018     lcd_gotoxy.column
+019     lcd_gotoxy.row_addr
+019     @MULFF.@SCRATCH1
+01A     lcd_gotoxy.lcd_address
+01A     @MULFF.@SCRATCH2
+01B     lcd_gotoxy.@SCRATCH1
+01B     @MULFF.@SCRATCH3
+01C     lcd_send_byte.data
+01D     lcd_send_byte.type
+01E     lcd_send_byte.@SCRATCH1
+01F     i2c_send_nibble.data
+020     i2c_send_nibble.type
+021     i2c_send_nibble.@SCRATCH1
+022     @I2C_WRITEU_129.P1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  LCD_INIT_STRING.call
+000014  LCD_INIT_STRING.data
+000018  @const795.call
+000028  @delay_ms1
+00004E  @I2C_WRITEU_129
+00006A  i2c_send_nibble
+000106  lcd_send_byte
+00013A  lcd_clear
+00014E  lcd_init
+0001DA  lcd_backlight_led
+0001EA  @WRITEBITA
+000228  @READBITA
+00025A  pulse_in_high
+0002C0  @ITOF
+0002F8  @MULFF
+0003EC  @SFTOI
+000426  @DIV1616
+00046A  get_distance_cm
+000500  lcd_gotoxy
+000562  LCD_PUTC
+0005A4  @PSTRINGCN_765
+0005C2  @PRINTF_LU_765
+00067E  MAIN
+00067E  @cinit1
+0006A6  @cinit2
+
+Project Directory:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\003.1__Test\main\
+
+Project Files:
+    main.c                                                  [08-Oct-25 10:47  CRC=ED556BD5]
+    ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h [07-Mar-23 19:25  CRC=8D6FD5CE]
+    Lib_I2C__LCD.c                                          [28-Sep-25 20:53  CRC=1403C390]
+
+Source signature=A2CCC8C3
+Program memory checksum=0000
+Hex file CRC=B716
+
+Units:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\003.1__Test\main\main (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-1023
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX32:      main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA

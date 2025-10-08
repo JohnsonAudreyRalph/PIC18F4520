@@ -1,0 +1,53 @@
+
+ROM used:   684/32768 (2%)
+            684/32768 (2%) including unused fragments
+
+            0.7 Average locations per line
+            14.3 Average locations per statement
+
+RAM used:   5/1536 (0%) at main() level
+            17/1536 (1%) worst case
+
+Stack used: 3 worst case (3 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   19    12  25  main.c
+  879     0   0  ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h
+   94    36  75  Lib_MAX7219_LedMatrix.c
+----- -----
+  992    48 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     38   3    1             @delay_ms1
+0     66   5    3    218  4.3  MAX7219_SendByte
+0     34   2    3    185  4.0  MAX7219_SendCMDAll
+0     54   4    4    302  5.7  MAX7219_SendCMDSigle
+0     50   4    0    141  1.8  MAX7219_init
+0     24   2    1    104  3.3  MAX7219_ClearAll
+0    224  16    0             @const746
+0     78   6    7    277  7.5  MAX7219_Show
+0    112   8    1    236  2.3  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               7
+    Statements              48
+    Comments                178
+    Volume (V)              2293
+    Difficulty (D)          28.2
+    Effort to implement (E) 64569
+    Time to implement (T)   1 hours, 0 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   7
+    Maintainability (MI)    159
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   680  32084  
+
+
+

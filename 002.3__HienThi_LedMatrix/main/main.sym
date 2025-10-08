@@ -1,0 +1,92 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+005     MAX7219_ClearAll.row
+005     MAX7219_Show.device
+005     MAIN.@SCRATCH1
+006     MAX7219_SendCMDAll.address
+006     MAX7219_Show.letter
+006     @delay_ms1.P1
+007     MAX7219_Show.index
+007     MAX7219_SendCMDAll.data
+008     MAX7219_Show.row
+008     MAX7219_SendCMDAll.i
+009     MAX7219_Show.@SCRATCH1
+00A     MAX7219_Show.@SCRATCH2
+00B     MAX7219_SendCMDSigle.device
+00B     MAX7219_Show.@SCRATCH3
+00C     MAX7219_SendCMDSigle.address
+00D     MAX7219_SendCMDSigle.data
+00E     MAX7219_SendCMDSigle.i
+00F     MAX7219_SendByte.data
+010     MAX7219_SendByte.i
+011     MAX7219_SendByte.@SCRATCH1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PROGRAM_MEMORY.P1
+FE9-FEA @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PACKED_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  fontSet.call
+000014  fontSet.data
+0000E4  @delay_ms1
+00010A  MAX7219_SendByte
+00014C  MAX7219_SendCMDAll
+00016E  MAX7219_init
+0001A0  MAX7219_ClearAll
+0001B8  MAX7219_SendCMDSigle
+0001EE  MAX7219_Show
+00023C  MAIN
+00023C  @cinit1
+00024C  @cinit2
+
+Project Directory:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.3__HienThi_LedMatrix\main\
+
+Project Files:
+    main.c                                                  [29-Sep-25 14:44  CRC=C9D8EA37]
+    ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h [07-Mar-23 19:25  CRC=8D6FD5CE]
+    Lib_MAX7219_LedMatrix.c                                 [28-Sep-25 21:22  CRC=06B3585D]
+
+Source signature=64AF70BF
+Program memory checksum=0000
+Hex file CRC=F55A
+
+Units:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.3__HienThi_LedMatrix\main\main (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX32:      main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA

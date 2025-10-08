@@ -1,0 +1,60 @@
+
+ROM used:   874/32768 (3%)
+            874/32768 (3%) including unused fragments
+
+            0.9 Average locations per line
+            9.7 Average locations per statement
+
+RAM used:   11/1536 (1%) at main() level
+            28/1536 (2%) worst case
+
+Stack used: 5 worst case (5 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   22    13  14  main.c
+  879     0   0  ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h
+  120    77  86  Lib_I2C__LCD.c
+----- -----
+ 1021    90 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     38   2    1             @delay_ms1
+0     28   2    1             @I2C_WRITEU_129
+0     16   1    1     63  2.3  lcd_backlight_led
+0    156   9    3    574  5.9  i2c_send_nibble
+0     52   3    3    149  2.8  lcd_send_byte
+0     20   1    0     61  1.9  lcd_clear
+0     20   1    0             @const756
+0    140   8    5    902  5.8  lcd_init
+0     98   6    7    650  8.0  lcd_gotoxy
+0     68   4    1    310  5.9  LCD_PUTC
+0    154   9    0    367  2.3  MAIN
+0      6   0    0             @const770
+0     32   2    2             @PSTRINGC_765
+0     14   1    0             @const775
+0      8   0    0             @const776
+0     20   1    0             @const777
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               8
+    Statements              90
+    Comments                152
+    Volume (V)              4573
+    Difficulty (D)          34.7
+    Effort to implement (E) 158700
+    Time to implement (T)   2 hours, 27 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   17
+    Maintainability (MI)    121
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   870  31894  
+
+
+

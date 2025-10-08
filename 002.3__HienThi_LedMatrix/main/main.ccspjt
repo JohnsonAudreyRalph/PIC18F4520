@@ -1,0 +1,57 @@
+[PROJECT]
+Target=main.hex
+Processor_Text=PIC18F4520
+CCSVerions=5.115
+Compiler=PCH
+CCSVersion=5.115
+[Target Data]
+FileList=main.c
+[Directories]
+Include=
+[D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.3__HienThi_LedMatrix\main\main]
+Type=4
+[mru-list]
+1=main.c
+
+[fileformats]
+forcecoff=0
+
+[ProjectLog]
+Days=2
+D1=28-09-2025
+D1_L=4
+D1_L1=[76503]Project Opened.
+D1_L2=[76512]Started Editing.
+D1_L3=[77182]Stopped Editing.
+TotalEdit=15
+TotalDebug=0
+D1_E=12
+D1_D=0
+D1_L4=[77182]Project Closed.
+D2=29-09-2025
+D2_L=8
+D2_L1=[51582]Project Opened.
+D2_L2=[51588]Started Editing.
+D2_L3=[51987]Stopped Editing.
+D2_L4=[52072]Started Editing.
+D2_L5=[52427]Stopped Editing.
+D2_L6=[52560]Started Editing.
+D2_L7=[52860]Stopped Editing.
+D2_E=3
+D2_D=0
+D2_L8=[53060]Project Closed.
+
+[Opened Files]
+1=main.c
+t1=1
+2=Lib_MAX7219_LedMatrix.c
+t2=55
+Count=2
+[main.c]
+Type=4
+
+[defines]
+buildcount=2
+[Units]
+Count=1
+1=main (main)

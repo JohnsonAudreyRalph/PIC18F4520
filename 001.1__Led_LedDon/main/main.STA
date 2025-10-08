@@ -1,0 +1,48 @@
+
+ROM used:   314/32768 (1%)
+            314/32768 (1%) including unused fragments
+
+            0.3 Average locations per line
+            7.5 Average locations per statement
+
+RAM used:   7/1536 (0%) at main() level
+            16/1536 (1%) worst case
+
+Stack used: 0 worst case (0 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   63    42 100  main.c
+  879     0   0  ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h
+----- -----
+  942    42 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     38   6    1             @delay_ms1
+0     20   3    0     72  1.2  HC595_Init
+0     92  15    6    467  6.7  HC595_Outs
+0    102  16    4    398  7.0  LED_SangDan_PhaiSangTrai
+0     58   9    3    156  3.1  MAIN
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               4
+    Statements              42
+    Comments                152
+    Volume (V)              1475
+    Difficulty (D)          17.6
+    Effort to implement (E) 25995
+    Time to implement (T)   24 minutes
+    Est Delivered Bugs (B)  0
+    Cyclomatic Complexity   4
+    Maintainability (MI)    96
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE   310  32454  
+
+
+

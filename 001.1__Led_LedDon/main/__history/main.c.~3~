@@ -1,0 +1,38 @@
+#include <18F4520.h>
+#use delay(crystal=20MHz)
+
+#define SH_CP(x)     output_bit(PIN_D1, x)
+#define ST_CP(x)     output_bit(PIN_D0, x)
+#define DS(x)        output_bit(PIN_D2, x)
+#define XungDich     {SH_CP(0); SH_CP(1);}
+#define XungChot     {ST_CP(0); ST_CP(1);}
+
+void HC595_Out(char Data) {
+    for (signed char i = 7; i >= 0; i--) {
+        DS((Data >> i) & 1);
+        XungDich;
+    }
+    XungChot;
+}
+
+void HC595_Outs(unsigned char Data[], unsigned char size) {
+    for (unsigned char i = 0; i < size; i++) {
+        for (unsigned char j = 0; j < 8; j++) {
+            DS((Data[i] >> (7 - j)) & 1);
+            XungDich;
+        }
+    }
+    XungChot;
+}
+
+
+void main()
+{
+   char data = 0b10101010;
+   HC595_Out(data);
+//!   unsigned char data[] = {0b01010101, 0b11100010};
+//!   HC595_Outs(data, 2);
+   while(TRUE)
+   {
+   }
+}

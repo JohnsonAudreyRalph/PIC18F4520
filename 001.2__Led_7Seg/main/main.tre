@@ -1,0 +1,14 @@
+ÀÄ001
+   ÀÄMAIN  0/40  Ram=0
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÀÄShow_7Seg  0/280  Ram=29
+         ÃÄ@const737  0/48  Ram=0
+         ÃÄ@DIV3232  0/142  Ram=13
+         ÃÄ@DIV3232  0/142  Ram=13
+         ÃÄ@const734  0/24  Ram=0
+         ÃÄinit  0/44  Ram=3
+         ÃÄ@const731  0/26  Ram=0
+         ÃÄinit  0/44  Ram=3
+         ÃÄoutput  0/24  Ram=0
+         ÀÄ@delay_ms1  0/40  Ram=1

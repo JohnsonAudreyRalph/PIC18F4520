@@ -1,0 +1,77 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+005-006 MAIN.data
+007     LED_SangDan_PhaiSangTrai.delay_ms
+007     MAIN.@SCRATCH1
+008-009 LED_SangDan_PhaiSangTrai.data
+00A     LED_SangDan_PhaiSangTrai.i
+00B     @delay_ms1.P1
+00B-00C HC595_Outs.data
+00D     HC595_Outs.size
+00E     HC595_Outs.i
+00F     HC595_Outs.j
+010     HC595_Outs.@SCRATCH1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1
+FBE     CCP_1_LOW
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @WRITE_PACKED_MEMORY.P1
+FE9-FEA @READ_PROGRAM_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P1
+FF6-FF8 @READ_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  HC595_Init
+000018  HC595_Outs
+000074  @delay_ms1
+00009A  LED_SangDan_PhaiSangTrai
+000100  MAIN
+000100  @cinit1
+000110  @cinit2
+
+Project Directory:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\001.1__Led_LedDon\main\
+
+Project Files:
+    main.c                                                  [29-Sep-25 10:34  CRC=5721CCF1]
+    ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h [07-Mar-23 19:25  CRC=8D6FD5CE]
+
+Source signature=7201788D
+Program memory checksum=0000
+Hex file CRC=ECC6
+
+Units:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\001.1__Led_LedDon\main\main (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX32:      main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA

@@ -1,0 +1,252 @@
+CCS PCH C Compiler, Version 5.115, 43599               29-Sep-25 10:34
+
+               Filename:   D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\001.1__Led_LedDon\main\main.lst
+
+               ROM used:   314 bytes (1%)
+                           Largest free fragment is 32454
+               RAM used:   7 (0%) at main() level
+                           16 (1%) worst case
+               Stack used: 0 locations
+               Stack size: 31
+
+*
+0000:  GOTO   0100
+.................... #include <18F4520.h>
+.................... //////////// Standard Header file for the PIC18F4520 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC18F4520
+.................... 
+.................... #list
+.................... 
+.................... #use delay(crystal=20MHz)
+*
+0074:  CLRF   FEA
+0076:  MOVLW  0B
+0078:  MOVWF  FE9
+007A:  MOVF   FEF,W
+007C:  BZ    0098
+007E:  MOVLW  06
+0080:  MOVWF  01
+0082:  CLRF   00
+0084:  DECFSZ 00,F
+0086:  BRA    0084
+0088:  DECFSZ 01,F
+008A:  BRA    0082
+008C:  MOVLW  7B
+008E:  MOVWF  00
+0090:  DECFSZ 00,F
+0092:  BRA    0090
+0094:  DECFSZ FEF,F
+0096:  BRA    007E
+0098:  RETURN 0
+.................... 
+.................... #define SH_CP(x)     output_bit(PIN_D1, x)
+.................... #define ST_CP(x)     output_bit(PIN_D0, x)
+.................... #define DS(x)        output_bit(PIN_D2, x)
+.................... #define XungDich     {SH_CP(0); SH_CP(1);}
+.................... #define XungChot     {ST_CP(0); ST_CP(1);}
+.................... 
+.................... void HC595_Init(void){
+....................    output_low(PIN_C0);
+*
+0004:  BCF    F94.0
+0006:  BCF    F8B.0
+....................     output_low(PIN_C1);
+0008:  BCF    F94.1
+000A:  BCF    F8B.1
+....................     output_low(PIN_C2);
+000C:  BCF    F94.2
+000E:  BCF    F8B.2
+....................    set_tris_c(0b00000000);
+0010:  MOVLW  00
+0012:  MOVWF  F94
+0014:  GOTO   0112 (RETURN)
+.................... }
+.................... 
+.................... void HC595_Outs(unsigned char Data[], unsigned char size){
+....................     for (unsigned char i = 0; i < size; i++) {
+0018:  CLRF   0E
+001A:  MOVF   0D,W
+001C:  SUBWF  0E,W
+001E:  BC    006A
+....................         for (unsigned char j = 0; j < 8; j++) {
+0020:  CLRF   0F
+0022:  MOVF   0F,W
+0024:  SUBLW  07
+0026:  BNC   0066
+....................             DS((Data[i] >> (7 - j)) & 1);
+0028:  MOVF   0E,W
+002A:  ADDWF  0B,W
+002C:  MOVWF  FE9
+002E:  MOVLW  00
+0030:  ADDWFC 0C,W
+0032:  MOVWF  FEA
+0034:  MOVFF  FEF,00
+0038:  MOVLW  07
+003A:  BSF    FD8.0
+003C:  SUBFWB 0F,W
+003E:  MOVWF  01
+0040:  MOVF   01,F
+0042:  BZ    004C
+0044:  BCF    FD8.0
+0046:  RRCF   00,F
+0048:  DECFSZ 01,F
+004A:  BRA    0044
+004C:  MOVF   00,W
+004E:  ANDLW  01
+0050:  BNZ   0056
+0052:  BCF    F8C.2
+0054:  BRA    0058
+0056:  BSF    F8C.2
+0058:  BCF    F95.2
+....................             XungDich;
+005A:  BCF    F8C.1
+005C:  BCF    F95.1
+005E:  BSF    F8C.1
+0060:  BCF    F95.1
+0062:  INCF   0F,F
+0064:  BRA    0022
+....................         }
+0066:  INCF   0E,F
+0068:  BRA    001A
+....................     }
+....................     XungChot;
+006A:  BCF    F8C.0
+006C:  BCF    F95.0
+006E:  BSF    F8C.0
+0070:  BCF    F95.0
+0072:  RETURN 0
+.................... }
+.................... 
+.................... void LED_SangDan_TraiSangPhai(unsigned int delay_ms){
+....................    unsigned char Data[2] = {0x00, 0x00};
+....................    for (int i = 0; i < 16; i++) {
+....................       if (i < 8) {
+....................          Data[1] |= (1 << i);
+....................       } else {
+....................          Data[0] |= (1 << (i - 8));
+....................       }
+....................       HC595_Outs(Data, 2);
+....................       delay_ms(delay_ms);
+....................    }
+.................... }
+.................... 
+.................... void LED_SangDan_PhaiSangTrai(unsigned int delay_ms){
+....................    unsigned char Data[2] = {0x00, 0x00};
+*
+009A:  CLRF   08
+009C:  CLRF   09
+....................    for (int i = 0; i < 16; i++) {
+009E:  CLRF   0A
+00A0:  MOVF   0A,W
+00A2:  SUBLW  0F
+00A4:  BNC   00FC
+....................       if (i < 8) {
+00A6:  MOVF   0A,W
+00A8:  SUBLW  07
+00AA:  BNC   00CA
+....................          Data[0] |= (1 << (7 - i));
+00AC:  MOVLW  07
+00AE:  BSF    FD8.0
+00B0:  SUBFWB 0A,W
+00B2:  MOVWF  01
+00B4:  MOVLW  01
+00B6:  MOVWF  00
+00B8:  MOVF   01,F
+00BA:  BZ    00C4
+00BC:  BCF    FD8.0
+00BE:  RLCF   00,F
+00C0:  DECFSZ 01,F
+00C2:  BRA    00BC
+00C4:  MOVF   00,W
+00C6:  IORWF  08,F
+....................       } else {
+00C8:  BRA    00E6
+....................          Data[1] |= (1 << (15 - i));
+00CA:  MOVLW  0F
+00CC:  BSF    FD8.0
+00CE:  SUBFWB 0A,W
+00D0:  MOVWF  01
+00D2:  MOVLW  01
+00D4:  MOVWF  00
+00D6:  MOVF   01,F
+00D8:  BZ    00E2
+00DA:  BCF    FD8.0
+00DC:  RLCF   00,F
+00DE:  DECFSZ 01,F
+00E0:  BRA    00DA
+00E2:  MOVF   00,W
+00E4:  IORWF  09,F
+....................       }
+....................       HC595_Outs(Data, 2);
+00E6:  CLRF   0C
+00E8:  MOVLW  08
+00EA:  MOVWF  0B
+00EC:  MOVLW  02
+00EE:  MOVWF  0D
+00F0:  RCALL  0018
+....................       delay_ms(delay_ms);
+00F2:  MOVFF  07,0B
+00F6:  RCALL  0074
+00F8:  INCF   0A,F
+00FA:  BRA    00A0
+....................    }
+00FC:  GOTO   0118 (RETURN)
+.................... }
+.................... 
+.................... void main(){
+0100:  CLRF   FF8
+0102:  BCF    FD0.7
+0104:  MOVF   FC1,W
+0106:  ANDLW  C0
+0108:  IORLW  0F
+010A:  MOVWF  FC1
+010C:  MOVLW  07
+010E:  MOVWF  FB4
+....................    HC595_Init();
+0110:  BRA    0004
+....................    while(TRUE)
+....................    {
+....................       LED_SangDan_PhaiSangTrai(200);
+0112:  MOVLW  C8
+0114:  MOVWF  07
+0116:  BRA    009A
+....................       unsigned char Data[2] = {0x00, 0x00};
+0118:  CLRF   05
+011A:  CLRF   06
+....................       HC595_Outs(Data, 2);
+011C:  CLRF   0C
+011E:  MOVLW  05
+0120:  MOVWF  0B
+0122:  MOVLW  02
+0124:  MOVWF  0D
+0126:  RCALL  0018
+....................       delay_ms(500);
+0128:  MOVLW  02
+012A:  MOVWF  07
+012C:  MOVLW  FA
+012E:  MOVWF  0B
+0130:  RCALL  0074
+0132:  DECFSZ 07,F
+0134:  BRA    012C
+0136:  BRA    0112
+....................    }
+.................... }
+0138:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8700   CCP2C1 PBADEN LPT1OSC MCLR
+   Word  4: 0081   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C00F   NOPROTECT NOCPB NOCPD
+   Word  6: E00F   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 400F   NOEBTR NOEBTRB

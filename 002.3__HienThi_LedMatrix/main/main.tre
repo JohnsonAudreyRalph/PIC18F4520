@@ -1,0 +1,36 @@
+ÀÄ002
+   ÀÄMAIN  0/112  Ram=1
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÃÄ@delay_ms1  0/38  Ram=1
+      ÃÄMAX7219_init  0/50  Ram=0
+      ³  ÃÄMAX7219_SendCMDAll  0/34  Ram=3
+      ³  ³  ÃÄMAX7219_SendByte  0/66  Ram=3
+      ³  ³  ÀÄMAX7219_SendByte  0/66  Ram=3
+      ³  ÃÄMAX7219_SendCMDAll  0/34  Ram=3
+      ³  ³  ÀÄ*
+      ³  ÃÄMAX7219_SendCMDAll  0/34  Ram=3
+      ³  ³  ÀÄ*
+      ³  ÃÄMAX7219_SendCMDAll  0/34  Ram=3
+      ³  ³  ÀÄ*
+      ³  ÀÄMAX7219_SendCMDAll  0/34  Ram=3
+      ³     ÀÄ*
+      ÃÄMAX7219_ClearAll  0/24  Ram=1
+      ³  ÀÄMAX7219_SendCMDAll  0/34  Ram=3
+      ³     ÀÄ*
+      ÃÄ@delay_ms1  0/38  Ram=1
+      ÃÄMAX7219_Show  0/78  Ram=7
+      ³  ÃÄ@const746  0/224  Ram=0
+      ³  ÀÄMAX7219_SendCMDSigle  0/54  Ram=4
+      ³     ÃÄMAX7219_SendByte  0/66  Ram=3
+      ³     ÃÄMAX7219_SendByte  0/66  Ram=3
+      ³     ÃÄMAX7219_SendByte  0/66  Ram=3
+      ³     ÀÄMAX7219_SendByte  0/66  Ram=3
+      ÃÄMAX7219_Show  0/78  Ram=7
+      ³  ÀÄ*
+      ÃÄMAX7219_Show  0/78  Ram=7
+      ³  ÀÄ*
+      ÃÄ@delay_ms1  0/38  Ram=1
+      ÃÄMAX7219_ClearAll  0/24  Ram=1
+      ³  ÀÄ*
+      ÀÄ@delay_ms1  0/38  Ram=1

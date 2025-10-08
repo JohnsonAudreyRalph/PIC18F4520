@@ -1,0 +1,70 @@
+[PROJECT]
+Target=main.hex
+Processor_Text=PIC18F4520
+CCSVerions=5.115
+Compiler=PCH
+CCSVersion=5.115
+[Target Data]
+FileList=main.c
+[Directories]
+Include=
+[D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\001.2__Led_7Seg\main\main]
+Type=4
+[mru-list]
+1=main.c
+
+[ProjectLog]
+Days=3
+D1=28-09-2025
+D1_L=5
+D1_L1=[71604]Project Closed.
+D1_L2=[71604]Project Opened.
+D1_L3=[71654]Started Editing.
+D1_L4=[72027]Stopped Editing.
+TotalEdit=26
+TotalDebug=0
+D1_E=2
+D1_D=0
+D1_L5=[73851]Project Closed.
+D2=29-09-2025
+D2_L=18
+D2_L1=[41894]Project Opened.
+D2_L2=[41901]Started Editing.
+D2_L3=[42455]Stopped Editing.
+D2_E=24
+D2_D=0
+D2_L4=[43409]Project Closed.
+D2_L5=[54593]Project Opened.
+D2_L6=[54626]Started Editing.
+D2_L7=[54926]Stopped Editing.
+D2_L8=[59264]Started Editing.
+D2_L9=[60273]Stopped Editing.
+D2_L10=[61208]Started Editing.
+D2_L11=[61890]Stopped Editing.
+D2_L12=[62301]Started Editing.
+D2_L13=[62601]Stopped Editing.
+D2_L14=[62730]Started Editing.
+D2_L15=[63070]Stopped Editing.
+D2_L16=[63191]Started Editing.
+D2_L17=[63491]Stopped Editing.
+D2_L18=[63953]Project Closed.
+D3=08-10-2025
+D3_L=2
+D3_L1=[38691]Project Opened.
+D3_L2=[38816]Project Closed.
+
+[fileformats]
+forcecoff=0
+
+[Opened Files]
+1=main.c
+t1=1
+Count=1
+[main.c]
+Type=4
+
+[defines]
+buildcount=12
+[Units]
+Count=1
+1=main (main)

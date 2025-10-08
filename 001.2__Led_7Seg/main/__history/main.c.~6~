@@ -1,0 +1,90 @@
+#include <18F4520.h>
+#fuses HS,NOWDT,NOPROTECT,NOLVP
+#use delay(clock=20000000)
+
+// Ð?nh nghia chân k?t n?i 74HC595
+#define DS_PIN   PIN_D2   // Data
+#define SHCP_PIN PIN_D1   // Shift Clock
+#define STCP_PIN PIN_D0   // Latch Clock
+
+// Mã hi?n th? LED 7 do?n cho Common Cathode
+const unsigned char Code7Seg[] = {
+   0x3F, // 0
+   0x06, // 1
+   0x5B, // 2
+   0x4F, // 3
+   0x66, // 4
+   0x6D, // 5
+   0x7D, // 6
+   0x07, // 7
+   0x7F, // 8
+   0x6F, // 9
+   0x40  // d?u "-" (ch? hi?n th? g?ch ngang)
+};
+
+// Mã ch?n LED (8 LED)
+const unsigned char CodeNumber[] = {
+   0x01,0x02,0x04,0x08,0x10,0x20,0x40,0x80
+};
+
+// G?i 1 byte d? li?u vào 74HC595
+void shiftOut(unsigned int data){
+   for(int i=0;i<8;i++){
+      if((data & 0x80)==0) OUTPUT_LOW(DS_PIN);
+      else OUTPUT_HIGH(DS_PIN);
+      data <<= 1;
+      OUTPUT_HIGH(SHCP_PIN);
+      OUTPUT_LOW(SHCP_PIN);
+   }
+}
+
+// Xu?t d? li?u ra LED
+void latch(){
+   OUTPUT_HIGH(STCP_PIN);
+   OUTPUT_LOW(STCP_PIN);
+}
+
+// Hi?n th? s? trên LED 7 do?n
+void Show_7Seg(int32 number){
+   int8 digits[8];
+   int8 isNegative = 0;
+   int8 count = 0;
+
+   // N?u là s? âm
+   if(number < 0){
+      isNegative = 1;
+      number = -number;
+   }
+
+   // Tách các ch? s?
+   do {
+      digits[count++] = number % 10;
+      number /= 10;
+   } while(number > 0 && count < 8);
+
+   // N?u s? âm và còn ch? thì thêm d?u "-"
+   if(isNegative && count < 8){
+      digits[count++] = 10; // index 10 trong Code7Seg là "-"
+   }
+
+   // Quét 8 LED
+   for(int i = 0; i < 8; i++){
+      if(i < count){
+         shiftOut(CodeNumber[i]);               // ch?n LED i
+         shiftOut(Code7Seg[digits[i]]);         // hi?n th? ch? s?
+      } else {
+         shiftOut(CodeNumber[i]);               // ch?n LED i
+         shiftOut(0x00);                        // t?t LED th?a
+      }
+      latch();
+      delay_ms(1);
+   }
+}
+
+void main(){
+   while(TRUE){
+      Show_7Seg(20122001);   // Ví d?: hi?n th? s? này
+      //Show_7Seg(-1234);    // Th? hi?n th? s? âm
+   }
+}
+

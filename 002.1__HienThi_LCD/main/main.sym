@@ -1,0 +1,109 @@
+000     @SCRATCH
+001     @SCRATCH
+001     _RETURN_
+002     @SCRATCH
+003     @SCRATCH
+004     LCD_ADDR
+005     lcd_total_rows
+006     lcd_total_columns
+007     new_row_request
+008     BACKLIGHT_LED
+009-00A @sprintf_string
+00B     lcd_backlight_led.bl
+00B     lcd_init.addr
+00B     @PSTRINGC_765.@SCRATCH1
+00C     lcd_init.col
+00C     @PSTRINGC_765.@SCRATCH2
+00D     LCD_PUTC.in_data
+00D     lcd_init.row
+00E     lcd_gotoxy.x
+00E     lcd_init.i
+00F     @delay_ms1.P1
+00F     lcd_gotoxy.y
+00F     lcd_init.@SCRATCH1
+010     lcd_gotoxy.row
+011     lcd_gotoxy.column
+012     lcd_gotoxy.row_addr
+013     lcd_gotoxy.lcd_address
+014     lcd_gotoxy.@SCRATCH1
+015     lcd_send_byte.data
+016     lcd_send_byte.type
+017     lcd_send_byte.@SCRATCH1
+018     i2c_send_nibble.data
+019     i2c_send_nibble.type
+01A     i2c_send_nibble.@SCRATCH1
+01B     @I2C_WRITEU_129.P1
+F83     PSP_DATA
+FB4.6   C1OUT
+FB4.7   C2OUT
+FBB     CCP_2_LOW
+FBB     CCP_2
+FBC     CCP_2_HIGH
+FBE     CCP_1_LOW
+FBE     CCP_1
+FBF     CCP_1_HIGH
+FE1-FE2 @WRITE_PACKED_MEMORY.P1
+FE1-FE2 @READ_PACKED_MEMORY.P2
+FE9-FEA @READ_PACKED_MEMORY.P1
+FE9-FEA @WRITE_PACKED_MEMORY.P2
+FE9-FEA @READ_PROGRAM_MEMORY.P3
+FE9-FEA @WRITE_PROGRAM_MEMORY.P4
+FF6-FF8 @READ_PROGRAM_MEMORY.P1
+FF6-FF8 @WRITE_PROGRAM_MEMORY.P2
+
+ROM Allocation:
+000004  LCD_INIT_STRING.call
+000014  LCD_INIT_STRING.data
+000018  @const770.call
+00001E  @const775.call
+00002C  @const776.call
+000034  @const777.call
+000048  @delay_ms1
+00006E  @I2C_WRITEU_129
+00008A  i2c_send_nibble
+000126  lcd_send_byte
+00015A  lcd_clear
+00016E  lcd_init
+0001FA  lcd_backlight_led
+00020A  lcd_gotoxy
+00026C  LCD_PUTC
+0002B0  @PSTRINGC_765
+0002D0  MAIN
+0002D0  @cinit1
+0002FC  @cinit2
+
+Project Directory:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.1__HienThi_LCD\main\
+
+Project Files:
+    main.c                                                  [29-Sep-25 13:38  CRC=E95224AB]
+    ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h [07-Mar-23 19:25  CRC=8D6FD5CE]
+    Lib_I2C__LCD.c                                          [28-Sep-25 20:53  CRC=1403C390]
+
+Source signature=9EC98199
+Program memory checksum=0000
+Hex file CRC=51A2
+
+Units:
+    D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.1__HienThi_LCD\main\main (main)
+
+Compiler Settings:
+    Processor:      PIC18F4520
+    Pointer Size:   16
+    ADC Range:      0-255
+    Opt Level:      9
+    Short,Int,Long: UNSIGNED: 1,8,16
+    Float,Double:   32,32
+    Compile Mode:   CCS5
+
+Output Files:
+    XREF file:   main.xsym
+    Errors:      main.err
+    Ext Symbols: main.esym
+    INHX32:      main.hex
+    Symbols:     main.sym
+    List:        main.lst
+    Debug/COFF:  main.cof
+    Project:     main.ccspjt
+    Call Tree:   main.tre
+    Statistics:  main.STA

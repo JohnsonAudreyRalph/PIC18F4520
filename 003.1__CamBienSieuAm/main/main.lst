@@ -1,0 +1,1037 @@
+CCS PCH C Compiler, Version 5.115, 43599               08-Oct-25 10:47
+
+               Filename:   D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\003.1__Test\main\main.lst
+
+               ROM used:   1806 bytes (6%)
+                           Largest free fragment is 30962
+               RAM used:   11 (1%) at main() level
+                           35 (2%) worst case
+               Stack used: 6 locations
+               Stack size: 31
+
+*
+0000:  GOTO   067E
+.................... #include <18F4520.h>
+.................... //////////// Standard Header file for the PIC18F4520 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC18F4520
+0004:  CLRF   FF7
+0006:  ADDLW  14
+0008:  MOVWF  FF6
+000A:  MOVLW  00
+000C:  ADDWFC FF7,F
+000E:  TBLRD*+
+0010:  MOVF   FF5,W
+0012:  RETURN 0
+0014:  DATA 28,0C
+0016:  DATA 01,06
+0018:  DATA 44,69
+001A:  DATA 73,74
+001C:  DATA 3D,25
+001E:  DATA 6C,75
+0020:  DATA 20,63
+0022:  DATA 6D,20
+0024:  DATA 20,20
+0026:  DATA 00,00
+*
+01EA:  MOVF   14,W
+01EC:  ANDLW  07
+01EE:  MOVWF  00
+01F0:  RRCF   14,W
+01F2:  MOVWF  01
+01F4:  RRCF   01,F
+01F6:  RRCF   01,F
+01F8:  MOVLW  1F
+01FA:  ANDWF  01,F
+01FC:  MOVF   01,W
+01FE:  ADDWF  16,W
+0200:  MOVWF  FE9
+0202:  MOVLW  00
+0204:  ADDWFC 17,W
+0206:  MOVWF  FEA
+0208:  CLRF   01
+020A:  INCF   01,F
+020C:  INCF   00,F
+020E:  BRA    0212
+0210:  RLCF   01,F
+0212:  DECFSZ 00,F
+0214:  BRA    0210
+0216:  MOVF   15,F
+0218:  BZ    0220
+021A:  MOVF   01,W
+021C:  IORWF  FEF,F
+021E:  BRA    0226
+0220:  COMF   01,F
+0222:  MOVF   01,W
+0224:  ANDWF  FEF,F
+0226:  RETURN 0
+0228:  MOVF   14,W
+022A:  ANDLW  07
+022C:  MOVWF  00
+022E:  RRCF   14,W
+0230:  MOVWF  01
+0232:  RRCF   01,F
+0234:  RRCF   01,F
+0236:  MOVLW  1F
+0238:  ANDWF  01,F
+023A:  MOVF   01,W
+023C:  ADDWF  15,W
+023E:  MOVWF  FE9
+0240:  MOVLW  00
+0242:  ADDWFC 16,W
+0244:  MOVWF  FEA
+0246:  MOVFF  FEF,01
+024A:  INCF   00,F
+024C:  BRA    0250
+024E:  RRCF   01,F
+0250:  DECFSZ 00,F
+0252:  BRA    024E
+0254:  MOVLW  01
+0256:  ANDWF  01,F
+0258:  RETURN 0
+*
+02C0:  MOVLW  8E
+02C2:  MOVWF  00
+02C4:  MOVFF  12,01
+02C8:  MOVFF  11,02
+02CC:  CLRF   03
+02CE:  MOVF   01,F
+02D0:  BNZ   02E4
+02D2:  MOVFF  02,01
+02D6:  CLRF   02
+02D8:  MOVLW  08
+02DA:  SUBWF  00,F
+02DC:  MOVF   01,F
+02DE:  BNZ   02E4
+02E0:  CLRF   00
+02E2:  BRA    02F4
+02E4:  BCF    FD8.0
+02E6:  BTFSC  01.7
+02E8:  BRA    02F2
+02EA:  RLCF   02,F
+02EC:  RLCF   01,F
+02EE:  DECF   00,F
+02F0:  BRA    02E4
+02F2:  BCF    01.7
+02F4:  GOTO   04A0 (RETURN)
+02F8:  MOVF   11,W
+02FA:  BTFSC  FD8.2
+02FC:  BRA    03E0
+02FE:  MOVWF  00
+0300:  MOVF   15,W
+0302:  BTFSC  FD8.2
+0304:  BRA    03E0
+0306:  ADDWF  00,F
+0308:  BNC   0312
+030A:  MOVLW  81
+030C:  ADDWF  00,F
+030E:  BC    03E0
+0310:  BRA    031A
+0312:  MOVLW  7F
+0314:  SUBWF  00,F
+0316:  BNC   03E0
+0318:  BZ    03E0
+031A:  MOVFF  12,19
+031E:  MOVF   16,W
+0320:  XORWF  19,F
+0322:  BSF    12.7
+0324:  BSF    16.7
+0326:  MOVF   14,W
+0328:  MULWF  18
+032A:  MOVFF  FF4,1B
+032E:  MOVF   13,W
+0330:  MULWF  17
+0332:  MOVFF  FF4,03
+0336:  MOVFF  FF3,1A
+033A:  MULWF  18
+033C:  MOVF   FF3,W
+033E:  ADDWF  1B,F
+0340:  MOVF   FF4,W
+0342:  ADDWFC 1A,F
+0344:  MOVLW  00
+0346:  ADDWFC 03,F
+0348:  MOVF   14,W
+034A:  MULWF  17
+034C:  MOVF   FF3,W
+034E:  ADDWF  1B,F
+0350:  MOVF   FF4,W
+0352:  ADDWFC 1A,F
+0354:  MOVLW  00
+0356:  CLRF   02
+0358:  ADDWFC 03,F
+035A:  ADDWFC 02,F
+035C:  MOVF   12,W
+035E:  MULWF  18
+0360:  MOVF   FF3,W
+0362:  ADDWF  1A,F
+0364:  MOVF   FF4,W
+0366:  ADDWFC 03,F
+0368:  MOVLW  00
+036A:  ADDWFC 02,F
+036C:  MOVF   12,W
+036E:  MULWF  17
+0370:  MOVF   FF3,W
+0372:  ADDWF  03,F
+0374:  MOVF   FF4,W
+0376:  ADDWFC 02,F
+0378:  MOVLW  00
+037A:  CLRF   01
+037C:  ADDWFC 01,F
+037E:  MOVF   14,W
+0380:  MULWF  16
+0382:  MOVF   FF3,W
+0384:  ADDWF  1A,F
+0386:  MOVF   FF4,W
+0388:  ADDWFC 03,F
+038A:  MOVLW  00
+038C:  ADDWFC 02,F
+038E:  ADDWFC 01,F
+0390:  MOVF   13,W
+0392:  MULWF  16
+0394:  MOVF   FF3,W
+0396:  ADDWF  03,F
+0398:  MOVF   FF4,W
+039A:  ADDWFC 02,F
+039C:  MOVLW  00
+039E:  ADDWFC 01,F
+03A0:  MOVF   12,W
+03A2:  MULWF  16
+03A4:  MOVF   FF3,W
+03A6:  ADDWF  02,F
+03A8:  MOVF   FF4,W
+03AA:  ADDWFC 01,F
+03AC:  INCF   00,F
+03AE:  BTFSC  01.7
+03B0:  BRA    03BC
+03B2:  RLCF   1A,F
+03B4:  RLCF   03,F
+03B6:  RLCF   02,F
+03B8:  RLCF   01,F
+03BA:  DECF   00,F
+03BC:  MOVLW  00
+03BE:  BTFSS  1A.7
+03C0:  BRA    03D6
+03C2:  INCF   03,F
+03C4:  ADDWFC 02,F
+03C6:  ADDWFC 01,F
+03C8:  MOVF   01,W
+03CA:  BNZ   03D6
+03CC:  MOVF   02,W
+03CE:  BNZ   03D6
+03D0:  MOVF   03,W
+03D2:  BNZ   03D6
+03D4:  INCF   00,F
+03D6:  BTFSC  19.7
+03D8:  BSF    01.7
+03DA:  BTFSS  19.7
+03DC:  BCF    01.7
+03DE:  BRA    03E8
+03E0:  CLRF   00
+03E2:  CLRF   01
+03E4:  CLRF   02
+03E6:  CLRF   03
+03E8:  GOTO   04C2 (RETURN)
+03EC:  MOVLW  8E
+03EE:  MOVWF  00
+03F0:  MOVF   11,W
+03F2:  SUBWF  00,F
+03F4:  MOVFF  12,02
+03F8:  MOVFF  13,01
+03FC:  BSF    02.7
+03FE:  MOVF   00,F
+0400:  BZ    0414
+0402:  BCF    FD8.0
+0404:  MOVF   02,F
+0406:  BNZ   040C
+0408:  MOVF   01,F
+040A:  BZ    0414
+040C:  RRCF   02,F
+040E:  RRCF   01,F
+0410:  DECFSZ 00,F
+0412:  BRA    0402
+0414:  BTFSS  12.7
+0416:  BRA    0422
+0418:  COMF   01,F
+041A:  COMF   02,F
+041C:  INCF   01,F
+041E:  BTFSC  FD8.2
+0420:  INCF   02,F
+0422:  GOTO   04D4 (RETURN)
+0426:  CLRF   01
+0428:  CLRF   02
+042A:  CLRF   00
+042C:  CLRF   03
+042E:  MOVF   14,W
+0430:  BNZ   0436
+0432:  MOVF   13,W
+0434:  BZ    0466
+0436:  MOVLW  10
+0438:  MOVWF  15
+043A:  BCF    FD8.0
+043C:  RLCF   11,F
+043E:  RLCF   12,F
+0440:  RLCF   00,F
+0442:  RLCF   03,F
+0444:  MOVF   14,W
+0446:  SUBWF  03,W
+0448:  BNZ   044E
+044A:  MOVF   13,W
+044C:  SUBWF  00,W
+044E:  BNC   045E
+0450:  MOVF   13,W
+0452:  SUBWF  00,F
+0454:  BTFSS  FD8.0
+0456:  DECF   03,F
+0458:  MOVF   14,W
+045A:  SUBWF  03,F
+045C:  BSF    FD8.0
+045E:  RLCF   01,F
+0460:  RLCF   02,F
+0462:  DECFSZ 15,F
+0464:  BRA    043A
+0466:  GOTO   04EC (RETURN)
+*
+05A4:  TBLRD*+
+05A6:  MOVFF  FF6,0C
+05AA:  MOVFF  FF7,0D
+05AE:  MOVFF  FF5,14
+05B2:  RCALL  0562
+05B4:  MOVFF  0C,FF6
+05B8:  MOVFF  0D,FF7
+05BC:  DECFSZ 0B,F
+05BE:  BRA    05A4
+05C0:  RETURN 0
+05C2:  MOVFF  FEA,13
+05C6:  MOVFF  FE9,12
+05CA:  SWAPF  0C,W
+05CC:  IORLW  F0
+05CE:  MOVWF  0E
+05D0:  ADDWF  0E,F
+05D2:  ADDLW  E2
+05D4:  MOVWF  0F
+05D6:  ADDLW  32
+05D8:  MOVWF  11
+05DA:  MOVF   0C,W
+05DC:  ANDLW  0F
+05DE:  ADDWF  0F,F
+05E0:  ADDWF  0F,F
+05E2:  ADDWF  11,F
+05E4:  ADDLW  E9
+05E6:  MOVWF  10
+05E8:  ADDWF  10,F
+05EA:  ADDWF  10,F
+05EC:  SWAPF  0B,W
+05EE:  ANDLW  0F
+05F0:  ADDWF  10,F
+05F2:  ADDWF  11,F
+05F4:  RLCF   10,F
+05F6:  RLCF   11,F
+05F8:  COMF   11,F
+05FA:  RLCF   11,F
+05FC:  MOVF   0B,W
+05FE:  ANDLW  0F
+0600:  ADDWF  11,F
+0602:  RLCF   0E,F
+0604:  MOVLW  07
+0606:  MOVWF  0D
+0608:  MOVLW  0A
+060A:  DECF   10,F
+060C:  ADDWF  11,F
+060E:  BNC   060A
+0610:  DECF   0F,F
+0612:  ADDWF  10,F
+0614:  BNC   0610
+0616:  DECF   0E,F
+0618:  ADDWF  0F,F
+061A:  BNC   0616
+061C:  DECF   0D,F
+061E:  ADDWF  0E,F
+0620:  BNC   061C
+0622:  CLRF   FEA
+0624:  MOVLW  0D
+0626:  MOVWF  FE9
+0628:  MOVLW  07
+062A:  ANDWF  12,W
+062C:  BCF    12.6
+062E:  ADDWF  FE9,F
+0630:  MOVLW  00
+0632:  ADDWFC FEA,F
+0634:  MOVF   FE9,W
+0636:  SUBLW  11
+0638:  BNZ   0640
+063A:  MOVF   FEA,F
+063C:  BNZ   0640
+063E:  BSF    12.6
+0640:  MOVF   FEF,W
+0642:  MOVWF  00
+0644:  BNZ   0656
+0646:  BTFSC  12.6
+0648:  BRA    0656
+064A:  BTFSC  12.4
+064C:  BRA    0674
+064E:  BTFSC  12.3
+0650:  BRA    0656
+0652:  MOVLW  20
+0654:  BRA    065C
+0656:  BSF    12.3
+0658:  BCF    12.4
+065A:  MOVLW  30
+065C:  ADDWF  00,F
+065E:  MOVFF  FEA,0C
+0662:  MOVFF  FE9,0B
+0666:  MOVFF  00,14
+066A:  RCALL  0562
+066C:  MOVFF  0C,FEA
+0670:  MOVFF  0B,FE9
+0674:  MOVF   FEE,W
+0676:  BTFSS  12.6
+0678:  BRA    0634
+067A:  GOTO   06F6 (RETURN)
+.................... 
+.................... #list
+.................... 
+.................... #device ADC=10
+.................... #use delay(crystal=20MHz)
+*
+0028:  CLRF   FEA
+002A:  MOVLW  15
+002C:  MOVWF  FE9
+002E:  MOVF   FEF,W
+0030:  BZ    004C
+0032:  MOVLW  06
+0034:  MOVWF  01
+0036:  CLRF   00
+0038:  DECFSZ 00,F
+003A:  BRA    0038
+003C:  DECFSZ 01,F
+003E:  BRA    0036
+0040:  MOVLW  7B
+0042:  MOVWF  00
+0044:  DECFSZ 00,F
+0046:  BRA    0044
+0048:  DECFSZ FEF,F
+004A:  BRA    0032
+004C:  RETURN 0
+.................... 
+.................... #use i2c(Master, Fast=100000, sda=PIN_C4, scl=PIN_C3)
+004E:  BCF    FC6.7
+0050:  BCF    F9E.3
+0052:  MOVFF  22,FC9
+0056:  MOVLW  02
+0058:  BTFSC  FC6.7
+005A:  BRA    0066
+005C:  BTFSC  FC7.2
+005E:  BRA    005C
+0060:  MOVLW  00
+0062:  BTFSC  FC5.6
+0064:  MOVLW  01
+0066:  MOVWF  01
+0068:  RETURN 0
+.................... #include <Lib_I2C__LCD.c>
+.................... byte LCD_ADDR;
+.................... byte lcd_total_rows;
+.................... byte lcd_total_columns;
+.................... 
+.................... #define RS             0b00000001
+.................... #define RW             0b00000010
+.................... #define ENABLE         0b00000100
+.................... #define LCD_BACKLIGHT  0b00001000
+.................... 
+.................... #define addr_row_one   0x00
+.................... #define addr_row_two   0x40
+.................... #define addr_row_three 0x14
+.................... #define addr_row_four  0x54
+.................... 
+.................... #define ON 1
+.................... #define OFF 0
+.................... #define NOT ~
+.................... #define data_shifted data<<4
+.................... int8 new_row_request=1, BACKLIGHT_LED=LCD_BACKLIGHT;
+.................... 
+.................... void lcd_backlight_led(byte bl){
+....................    if (bl) BACKLIGHT_LED=LCD_BACKLIGHT;
+*
+01DA:  MOVF   0B,F
+01DC:  BZ    01E4
+01DE:  MOVLW  08
+01E0:  MOVWF  08
+01E2:  BRA    01E6
+....................    else BACKLIGHT_LED=OFF;
+01E4:  CLRF   08
+01E6:  GOTO   06C4 (RETURN)
+.................... }
+.................... 
+.................... void i2c_send_nibble(byte data, byte type){
+....................    switch (type){
+*
+006A:  MOVF   20,W
+006C:  XORLW  00
+006E:  BZ    0076
+0070:  XORLW  01
+0072:  BZ    00BC
+0074:  BRA    0104
+....................       case 0:
+....................          i2c_write(data_shifted | BACKLIGHT_LED);
+0076:  SWAPF  1F,W
+0078:  MOVWF  00
+007A:  MOVLW  F0
+007C:  ANDWF  00,F
+007E:  MOVF   00,W
+0080:  IORWF  08,W
+0082:  MOVWF  21
+0084:  MOVWF  22
+0086:  RCALL  004E
+....................          delay_cycles(1);
+0088:  NOP   
+....................          i2c_write(data_shifted | ENABLE | BACKLIGHT_LED );
+008A:  SWAPF  1F,W
+008C:  MOVWF  00
+008E:  MOVLW  F0
+0090:  ANDWF  00,F
+0092:  MOVF   00,W
+0094:  IORLW  04
+0096:  IORWF  08,W
+0098:  MOVWF  21
+009A:  MOVWF  22
+009C:  RCALL  004E
+....................          delay_us(2);
+009E:  MOVLW  03
+00A0:  MOVWF  00
+00A2:  DECFSZ 00,F
+00A4:  BRA    00A2
+....................          i2c_write(data_shifted & NOT ENABLE | BACKLIGHT_LED);
+00A6:  SWAPF  1F,W
+00A8:  MOVWF  00
+00AA:  MOVLW  F0
+00AC:  ANDWF  00,F
+00AE:  MOVF   00,W
+00B0:  ANDLW  FB
+00B2:  IORWF  08,W
+00B4:  MOVWF  21
+00B6:  MOVWF  22
+00B8:  RCALL  004E
+....................          break;
+00BA:  BRA    0104
+....................       case 1:
+....................          i2c_write(data_shifted | RS | BACKLIGHT_LED);
+00BC:  SWAPF  1F,W
+00BE:  MOVWF  00
+00C0:  MOVLW  F0
+00C2:  ANDWF  00,F
+00C4:  MOVF   00,W
+00C6:  IORLW  01
+00C8:  IORWF  08,W
+00CA:  MOVWF  21
+00CC:  MOVWF  22
+00CE:  RCALL  004E
+....................          delay_cycles(1);
+00D0:  NOP   
+....................          i2c_write(data_shifted | RS | ENABLE | BACKLIGHT_LED );
+00D2:  SWAPF  1F,W
+00D4:  MOVWF  00
+00D6:  MOVLW  F0
+00D8:  ANDWF  00,F
+00DA:  MOVF   00,W
+00DC:  IORLW  01
+00DE:  IORLW  04
+00E0:  IORWF  08,W
+00E2:  MOVWF  21
+00E4:  MOVWF  22
+00E6:  RCALL  004E
+....................          delay_us(2);
+00E8:  MOVLW  03
+00EA:  MOVWF  00
+00EC:  DECFSZ 00,F
+00EE:  BRA    00EC
+....................          i2c_write(data_shifted | RS | BACKLIGHT_LED);
+00F0:  SWAPF  1F,W
+00F2:  MOVWF  00
+00F4:  MOVLW  F0
+00F6:  ANDWF  00,F
+00F8:  MOVF   00,W
+00FA:  IORLW  01
+00FC:  IORWF  08,W
+00FE:  MOVWF  21
+0100:  MOVWF  22
+0102:  RCALL  004E
+....................          break;
+....................    }
+0104:  RETURN 0
+.................... }
+.................... 
+.................... void lcd_send_byte(byte data, byte type){
+....................    i2c_start();
+0106:  BSF    FC5.0
+0108:  BTFSC  FC5.0
+010A:  BRA    0108
+....................    i2c_write(LCD_ADDR);
+010C:  MOVFF  04,22
+0110:  RCALL  004E
+....................    i2c_send_nibble(data >> 4, type);
+0112:  SWAPF  1C,W
+0114:  MOVWF  1E
+0116:  MOVLW  0F
+0118:  ANDWF  1E,F
+011A:  MOVFF  1E,1F
+011E:  MOVFF  1D,20
+0122:  RCALL  006A
+....................    i2c_send_nibble(data & 0xf, type);
+0124:  MOVF   1C,W
+0126:  ANDLW  0F
+0128:  MOVWF  1E
+012A:  MOVWF  1F
+012C:  MOVFF  1D,20
+0130:  RCALL  006A
+....................    i2c_stop();
+0132:  BSF    FC5.2
+0134:  BTFSC  FC5.2
+0136:  BRA    0134
+0138:  RETURN 0
+.................... }
+.................... 
+.................... void lcd_clear(){
+....................    lcd_send_byte(0x01, 0);
+013A:  MOVLW  01
+013C:  MOVWF  1C
+013E:  CLRF   1D
+0140:  RCALL  0106
+....................    delay_ms(2);
+0142:  MOVLW  02
+0144:  MOVWF  15
+0146:  RCALL  0028
+....................    new_row_request = 1;
+0148:  MOVLW  01
+014A:  MOVWF  07
+014C:  RETURN 0
+.................... }
+.................... 
+.................... void lcd_init(byte ADDR, byte col, byte row){
+....................    byte i;
+....................    byte CONST lcd_type = 2;
+....................    byte CONST LCD_INIT_STRING[4] = {0x20 | (lcd_type << 2), 0xc, 1, 6};
+....................    LCD_ADDR = ADDR;
+014E:  MOVFF  0B,04
+....................    lcd_total_rows = row;
+0152:  MOVFF  0D,05
+....................    lcd_total_columns = col;
+0156:  MOVFF  0C,06
+....................    disable_interrupts(GLOBAL);
+015A:  BCF    FF2.6
+015C:  BCF    FF2.7
+015E:  BTFSC  FF2.7
+0160:  BRA    015C
+....................    delay_ms(50);
+0162:  MOVLW  32
+0164:  MOVWF  15
+0166:  RCALL  0028
+....................    i2c_start();
+0168:  BSF    FC5.0
+016A:  BTFSC  FC5.0
+016C:  BRA    016A
+....................    i2c_write(LCD_ADDR);
+016E:  MOVFF  04,22
+0172:  RCALL  004E
+....................    i2c_send_nibble(0x00, 0);
+0174:  CLRF   1F
+0176:  CLRF   20
+0178:  RCALL  006A
+....................    delay_ms(15);
+017A:  MOVLW  0F
+017C:  MOVWF  15
+017E:  RCALL  0028
+....................    for (i=1; i <= 3; ++i){
+0180:  MOVLW  01
+0182:  MOVWF  0E
+0184:  MOVF   0E,W
+0186:  SUBLW  03
+0188:  BNC   019C
+....................       i2c_send_nibble(0x03, 0);
+018A:  MOVLW  03
+018C:  MOVWF  1F
+018E:  CLRF   20
+0190:  RCALL  006A
+....................       delay_ms(5);
+0192:  MOVLW  05
+0194:  MOVWF  15
+0196:  RCALL  0028
+0198:  INCF   0E,F
+019A:  BRA    0184
+....................    }
+....................    i2c_send_nibble(0x02,0);
+019C:  MOVLW  02
+019E:  MOVWF  1F
+01A0:  CLRF   20
+01A2:  RCALL  006A
+....................    delay_ms(5);
+01A4:  MOVLW  05
+01A6:  MOVWF  15
+01A8:  RCALL  0028
+....................    i2c_stop();
+01AA:  BSF    FC5.2
+01AC:  BTFSC  FC5.2
+01AE:  BRA    01AC
+....................    for (i=0; i <=3; ++i){
+01B0:  CLRF   0E
+01B2:  MOVF   0E,W
+01B4:  SUBLW  03
+01B6:  BNC   01D0
+....................       lcd_send_byte(LCD_INIT_STRING[i], 0);
+01B8:  CLRF   03
+01BA:  MOVF   0E,W
+01BC:  RCALL  0004
+01BE:  MOVWF  0F
+01C0:  MOVWF  1C
+01C2:  CLRF   1D
+01C4:  RCALL  0106
+....................       delay_ms(5);
+01C6:  MOVLW  05
+01C8:  MOVWF  15
+01CA:  RCALL  0028
+01CC:  INCF   0E,F
+01CE:  BRA    01B2
+....................    }
+....................    lcd_clear();
+01D0:  RCALL  013A
+....................    enable_interrupts(GLOBAL);
+01D2:  MOVLW  C0
+01D4:  IORWF  FF2,F
+01D6:  GOTO   06BE (RETURN)
+.................... }
+.................... 
+.................... void lcd_gotoxy( byte x, byte y){
+....................    byte row, column, row_addr, lcd_address;
+....................    if (y > lcd_total_rows) row = lcd_total_rows; else row = y;
+*
+0500:  MOVF   16,W
+0502:  SUBWF  05,W
+0504:  BC    050C
+0506:  MOVFF  05,17
+050A:  BRA    0510
+050C:  MOVFF  16,17
+....................    switch(row){
+0510:  MOVF   17,W
+0512:  XORLW  01
+0514:  BZ    0524
+0516:  XORLW  03
+0518:  BZ    0528
+051A:  XORLW  01
+051C:  BZ    052E
+051E:  XORLW  07
+0520:  BZ    0534
+0522:  BRA    053A
+....................       case 1: row_addr = addr_row_one; break;
+0524:  CLRF   19
+0526:  BRA    053C
+....................       case 2: row_addr = addr_row_two; break;
+0528:  MOVLW  40
+052A:  MOVWF  19
+052C:  BRA    053C
+....................       case 3: row_addr = addr_row_three; break;
+052E:  MOVLW  14
+0530:  MOVWF  19
+0532:  BRA    053C
+....................       case 4: row_addr = addr_row_four; break;
+0534:  MOVLW  54
+0536:  MOVWF  19
+0538:  BRA    053C
+....................       default: row_addr = addr_row_one; break;
+053A:  CLRF   19
+....................    }
+....................    if (x > lcd_total_columns) column=lcd_total_columns; else column=x;
+053C:  MOVF   15,W
+053E:  SUBWF  06,W
+0540:  BC    0548
+0542:  MOVFF  06,18
+0546:  BRA    054C
+0548:  MOVFF  15,18
+....................    lcd_address = (row_addr + (column - 1));
+054C:  MOVLW  01
+054E:  SUBWF  18,W
+0550:  ADDWF  19,W
+0552:  MOVWF  1A
+....................    lcd_send_byte(0x80|lcd_address, 0);
+0554:  MOVF   1A,W
+0556:  IORLW  80
+0558:  MOVWF  1B
+055A:  MOVWF  1C
+055C:  CLRF   1D
+055E:  RCALL  0106
+0560:  RETURN 0
+.................... }
+.................... 
+.................... void LCD_PUTC(char in_data){
+....................    switch(in_data){
+0562:  MOVF   14,W
+0564:  XORLW  0C
+0566:  BZ    0572
+0568:  XORLW  06
+056A:  BZ    0576
+056C:  XORLW  02
+056E:  BZ    058E
+0570:  BRA    0598
+....................       case '\f':
+....................          lcd_clear();
+0572:  RCALL  013A
+....................          break;
+0574:  BRA    05A2
+....................       case '\n':
+....................          new_row_request++;
+0576:  INCF   07,F
+....................          if (new_row_request > lcd_total_rows) new_row_request = 1;
+0578:  MOVF   07,W
+057A:  SUBWF  05,W
+057C:  BC    0582
+057E:  MOVLW  01
+0580:  MOVWF  07
+....................          lcd_gotoxy(1, new_row_request);
+0582:  MOVLW  01
+0584:  MOVWF  15
+0586:  MOVFF  07,16
+058A:  RCALL  0500
+....................          break;
+058C:  BRA    05A2
+....................       case '\b':
+....................          lcd_send_byte(0x10, 0);
+058E:  MOVLW  10
+0590:  MOVWF  1C
+0592:  CLRF   1D
+0594:  RCALL  0106
+....................          break;
+0596:  BRA    05A2
+....................       default:
+....................          lcd_send_byte(in_data, 1);
+0598:  MOVFF  14,1C
+059C:  MOVLW  01
+059E:  MOVWF  1D
+05A0:  RCALL  0106
+....................          break;
+....................    }
+05A2:  RETURN 0
+.................... }
+.................... 
+.................... #define TRIG PIN_B0
+.................... #define ECHO PIN_B1
+.................... 
+.................... unsigned long pulse_in_high(int1 pin){
+*
+025A:  CLRF   13
+025C:  CLRF   12
+....................     unsigned long time = 0;
+....................     while(!input(pin));
+025E:  MOVFF  11,14
+0262:  MOVLW  01
+0264:  MOVWF  15
+0266:  MOVLW  0F
+0268:  MOVWF  17
+026A:  MOVLW  92
+026C:  MOVWF  16
+026E:  RCALL  01EA
+0270:  MOVFF  11,14
+0274:  MOVLW  0F
+0276:  MOVWF  16
+0278:  MOVLW  80
+027A:  MOVWF  15
+027C:  RCALL  0228
+027E:  BTFSS  01.0
+0280:  BRA    025E
+....................     set_timer1(0);
+0282:  CLRF   FCF
+0284:  CLRF   FCE
+0286:  NOP   
+....................     while(input(pin));
+0288:  MOVFF  11,14
+028C:  MOVLW  01
+028E:  MOVWF  15
+0290:  MOVLW  0F
+0292:  MOVWF  17
+0294:  MOVLW  92
+0296:  MOVWF  16
+0298:  RCALL  01EA
+029A:  MOVFF  11,14
+029E:  MOVLW  0F
+02A0:  MOVWF  16
+02A2:  MOVLW  80
+02A4:  MOVWF  15
+02A6:  RCALL  0228
+02A8:  BTFSC  01.0
+02AA:  BRA    0288
+....................     time = get_timer1();
+02AC:  MOVF   FCE,W
+02AE:  MOVWF  12
+02B0:  MOVFF  FCF,13
+....................     return time;
+02B4:  MOVFF  12,01
+02B8:  MOVFF  13,02
+02BC:  GOTO   048E (RETURN)
+.................... }
+.................... 
+.................... unsigned long get_distance_cm(){
+....................     unsigned long t_count;
+....................     unsigned long time_us;
+....................     unsigned long distance;
+....................     output_low(TRIG);
+*
+046A:  BCF    F93.0
+046C:  BCF    F8A.0
+....................     delay_us(2);
+046E:  MOVLW  03
+0470:  MOVWF  00
+0472:  DECFSZ 00,F
+0474:  BRA    0472
+....................     output_high(TRIG);
+0476:  BCF    F93.0
+0478:  BSF    F8A.0
+....................     delay_us(10);
+047A:  MOVLW  10
+047C:  MOVWF  00
+047E:  DECFSZ 00,F
+0480:  BRA    047E
+0482:  NOP   
+....................     output_low(TRIG);
+0484:  BCF    F93.0
+0486:  BCF    F8A.0
+....................     t_count = pulse_in_high(ECHO);
+0488:  MOVLW  09
+048A:  MOVWF  11
+048C:  BRA    025A
+048E:  MOVFF  02,0C
+0492:  MOVFF  01,0B
+....................     time_us = t_count * 0.2;
+0496:  MOVFF  0C,12
+049A:  MOVFF  0B,11
+049E:  BRA    02C0
+04A0:  MOVFF  03,14
+04A4:  MOVFF  02,13
+04A8:  MOVFF  01,12
+04AC:  MOVFF  00,11
+04B0:  MOVLW  CD
+04B2:  MOVWF  18
+04B4:  MOVLW  CC
+04B6:  MOVWF  17
+04B8:  MOVLW  4C
+04BA:  MOVWF  16
+04BC:  MOVLW  7C
+04BE:  MOVWF  15
+04C0:  BRA    02F8
+04C2:  MOVFF  03,14
+04C6:  MOVFF  02,13
+04CA:  MOVFF  01,12
+04CE:  MOVFF  00,11
+04D2:  BRA    03EC
+04D4:  MOVFF  02,0E
+04D8:  MOVFF  01,0D
+....................     distance = time_us / 58;
+04DC:  MOVFF  0E,12
+04E0:  MOVFF  0D,11
+04E4:  CLRF   14
+04E6:  MOVLW  3A
+04E8:  MOVWF  13
+04EA:  BRA    0426
+04EC:  MOVFF  02,10
+04F0:  MOVFF  01,0F
+....................     return distance;
+04F4:  MOVFF  0F,01
+04F8:  MOVFF  10,02
+04FC:  GOTO   06CA (RETURN)
+.................... }
+.................... 
+.................... void main(){
+*
+067E:  CLRF   FF8
+0680:  BCF    FD0.7
+0682:  BSF    F94.3
+0684:  BSF    F94.4
+0686:  MOVLW  31
+0688:  MOVWF  FC8
+068A:  MOVLW  28
+068C:  MOVWF  FC6
+068E:  BSF    FC7.7
+0690:  BCF    FC7.6
+0692:  MOVLW  01
+0694:  MOVWF  07
+0696:  MOVLW  08
+0698:  MOVWF  08
+069A:  MOVF   FC1,W
+069C:  ANDLW  C0
+069E:  IORLW  0F
+06A0:  MOVWF  FC1
+06A2:  MOVLW  07
+06A4:  MOVWF  FB4
+....................     unsigned long dist;
+....................     setup_timer_1(T1_INTERNAL);
+06A6:  MOVLW  85
+06A8:  MOVWF  FCD
+....................     i2c_start();
+06AA:  BSF    FC5.0
+06AC:  BTFSC  FC5.0
+06AE:  BRA    06AC
+....................     lcd_init(0x4E,20,4);
+06B0:  MOVLW  4E
+06B2:  MOVWF  0B
+06B4:  MOVLW  14
+06B6:  MOVWF  0C
+06B8:  MOVLW  04
+06BA:  MOVWF  0D
+06BC:  BRA    014E
+....................     lcd_backlight_led(ON);
+06BE:  MOVLW  01
+06C0:  MOVWF  0B
+06C2:  BRA    01DA
+....................     output_low(TRIG);
+06C4:  BCF    F93.0
+06C6:  BCF    F8A.0
+....................     while(TRUE){
+....................         dist = get_distance_cm();
+06C8:  BRA    046A
+06CA:  MOVFF  02,0A
+06CE:  MOVFF  01,09
+....................         lcd_gotoxy(1,1);
+06D2:  MOVLW  01
+06D4:  MOVWF  15
+06D6:  MOVWF  16
+06D8:  RCALL  0500
+....................         printf(lcd_putc,"Dist=%lu cm   ", dist);
+06DA:  MOVLW  18
+06DC:  MOVWF  FF6
+06DE:  MOVLW  00
+06E0:  MOVWF  FF7
+06E2:  MOVLW  05
+06E4:  MOVWF  0B
+06E6:  RCALL  05A4
+06E8:  MOVLW  10
+06EA:  MOVWF  FE9
+06EC:  MOVFF  0A,0C
+06F0:  MOVFF  09,0B
+06F4:  BRA    05C2
+06F6:  MOVLW  20
+06F8:  MOVWF  FF6
+06FA:  MOVLW  00
+06FC:  MOVWF  FF7
+06FE:  MOVLW  06
+0700:  MOVWF  0B
+0702:  RCALL  05A4
+....................         delay_ms(200);
+0704:  MOVLW  C8
+0706:  MOVWF  15
+0708:  RCALL  0028
+070A:  BRA    06C8
+....................     }
+.................... }
+070C:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8700   CCP2C1 PBADEN LPT1OSC MCLR
+   Word  4: 0081   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C00F   NOPROTECT NOCPB NOCPD
+   Word  6: E00F   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 400F   NOEBTR NOEBTRB

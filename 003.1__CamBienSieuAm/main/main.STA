@@ -1,0 +1,66 @@
+
+ROM used:   1806/32768 (6%)
+            1806/32768 (6%) including unused fragments
+
+            1.7 Average locations per line
+            17.4 Average locations per statement
+
+RAM used:   11/1536 (1%) at main() level
+            35/1536 (2%) worst case
+
+Stack used: 6 worst case (6 in main + 0 for interrupts)
+Stack size: 31
+
+Lines Stmts  %   Files
+----- ----- ---  -----
+   48    27  26  main.c
+  879     0   0  ..\..\..\..\..\Application\Program_Files\PICC\Devices\18F4520.h
+  120    77  74  Lib_I2C__LCD.c
+----- -----
+ 1047   104 Total
+
+Page ROM  %  RAM    Vol Diff  Functions:
+---- --- --- ---    --- ----  ----------
+0     38   1    1             @delay_ms1
+0     28   1    1             @I2C_WRITEU_129
+0     16   0    1     63  2.3  lcd_backlight_led
+0    156   4    3    574  5.9  i2c_send_nibble
+0     52   1    3    149  2.8  lcd_send_byte
+0     20   1    0     61  1.9  lcd_clear
+0     20   1    0             @const756
+0    140   4    5    902  5.8  lcd_init
+0     98   3    7    650  8.0  lcd_gotoxy
+0     66   2    1    315  5.5  LCD_PUTC
+0    102   3    3    160  3.1  pulse_in_high
+0     62   2    6             @WRITEBITA
+0     50   1    5             @READBITA
+0    150   4    6    282  3.6  get_distance_cm
+0     56   2    2             @ITOF
+0    244   7   11             @MULFF
+0     58   2    4             @SFTOI
+0     68   2    5             @DIV1616
+0    144   4    2    287  2.7  MAIN
+0     16   0    0             @const795
+0     30   1    3             @PSTRINGCN_765
+0    188   5    9             @PRINTF_LU_765
+ Inline         0             @cinit1
+
+Program metrics:
+    Functions               10
+    Statements              104
+    Comments                152
+    Volume (V)              5367
+    Difficulty (D)          41.1
+    Effort to implement (E) 220701
+    Time to implement (T)   3 hours, 24 minutes
+    Est Delivered Bugs (B)  1
+    Cyclomatic Complexity   17
+    Maintainability (MI)    88
+
+ Segment     Used  Free
+-----------  ----  ----
+00000-00002     4  0  
+00004-07FFE  1802  30962  
+
+
+

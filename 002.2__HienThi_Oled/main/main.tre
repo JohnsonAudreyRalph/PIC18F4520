@@ -1,0 +1,87 @@
+ÀÄ002
+   ÀÄMAIN  0/176  Ram=27
+      ÃÄ@cinit1  (Inline)  Ram=0
+      ÃÄ@cinit2  (Inline)  Ram=0
+      ÃÄOled_init  0/150  Ram=0
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÃÄ@I2C_WRITEU_129  0/28  Ram=1
+      ³  ³  ÃÄ@I2C_WRITEU_129  0/28  Ram=1
+      ³  ³  ÀÄ@I2C_WRITEU_129  0/28  Ram=1
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÀÄOled_write_command  0/30  Ram=1
+      ³     ÀÄ*
+      ÃÄOled_clear  0/52  Ram=3
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÀÄOled_write_data  0/32  Ram=1
+      ³     ÃÄ@I2C_WRITEU_129  0/28  Ram=1
+      ³     ÃÄ@I2C_WRITEU_129  0/28  Ram=1
+      ³     ÀÄ@I2C_WRITEU_129  0/28  Ram=1
+      ÃÄOled_gotoxy  0/40  Ram=3
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÃÄOled_write_command  0/30  Ram=1
+      ³  ³  ÀÄ*
+      ³  ÀÄOled_write_command  0/30  Ram=1
+      ³     ÀÄ*
+      ÃÄOled_print  0/40  Ram=3
+      ³  ÀÄOled_print_char  0/88  Ram=4
+      ³     ÃÄ@MUL1616  0/32  Ram=5
+      ³     ÃÄ@const735  0/494  Ram=0
+      ³     ÃÄOled_write_data  0/32  Ram=1
+      ³     ³  ÀÄ*
+      ³     ÀÄOled_write_data  0/32  Ram=1
+      ³        ÀÄ*
+      ÃÄOled_gotoxy  0/40  Ram=3
+      ³  ÀÄ*
+      ÀÄOled_print  0/40  Ram=3
+         ÀÄ*

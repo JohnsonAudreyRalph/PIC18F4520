@@ -1,0 +1,55 @@
+[PROJECT]
+Target=main.hex
+Processor_Text=PIC18F4520
+CCSVerions=5.115
+Compiler=PCH
+CCSVersion=5.115
+[Target Data]
+FileList=main.c
+[Directories]
+Include=
+[D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\002.2__HienThi_Oled\main\main]
+Type=4
+[mru-list]
+1=main.c
+
+[fileformats]
+forcecoff=0
+
+[ProjectLog]
+Days=2
+D1=28-09-2025
+D1_L=4
+D1_L1=[75619]Project Opened.
+D1_L2=[75627]Started Editing.
+D1_L3=[76344]Stopped Editing.
+TotalEdit=10
+TotalDebug=0
+D1_E=7
+D1_D=0
+D1_L4=[76503]Project Closed.
+D2=29-09-2025
+D2_L=6
+D2_L1=[49980]Project Opened.
+D2_L2=[50001]Started Editing.
+D2_L3=[50446]Stopped Editing.
+D2_L4=[50781]Started Editing.
+D2_L5=[51081]Stopped Editing.
+D2_E=3
+D2_D=0
+D2_L6=[51485]Project Closed.
+
+[Opened Files]
+1=main.c
+t1=1
+2=Lib_I2C__Oled.c
+t2=133
+Count=2
+[main.c]
+Type=4
+
+[defines]
+buildcount=3
+[Units]
+Count=1
+1=main (main)

@@ -1,0 +1,51 @@
+[PROJECT]
+Target=main.hex
+Processor_Text=PIC18F4520
+CCSVerions=5.115
+Compiler=PCH
+CCSVersion=5.115
+[Target Data]
+FileList=main.c
+[Directories]
+Include=
+[D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\001.1__Led_LedDon\main\main]
+Type=4
+[mru-list]
+1=main.c
+
+[fileformats]
+forcecoff=0
+
+[ProjectLog]
+Days=2
+D1=28-09-2025
+D1_L=4
+D1_L1=[73852]Project Opened.
+D1_L2=[73865]Started Editing.
+D1_L3=[74548]Stopped Editing.
+TotalEdit=8
+TotalDebug=0
+D1_E=7
+D1_D=0
+D1_L4=[74725]Project Closed.
+D2=29-09-2025
+D2_L=4
+D2_L1=[37933]Project Opened.
+D2_L2=[38078]Started Editing.
+D2_L3=[38381]Stopped Editing.
+D2_E=1
+D2_D=0
+D2_L4=[41894]Project Closed.
+
+[Opened Files]
+1=main.c
+t1=37
+Count=1
+[main.c]
+Type=4
+
+[defines]
+buildcount=4
+[Units]
+Count=1
+1=main (main)

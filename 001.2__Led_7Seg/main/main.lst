@@ -1,0 +1,394 @@
+CCS PCH C Compiler, Version 5.115, 43599               29-Sep-25 17:26
+
+               Filename:   D:\Tu_Hoc_Lap_Trinh\PIC18F4520\PracticalExample\001.2__Led_7Seg\main\main.lst
+
+               ROM used:   672 bytes (2%)
+                           Largest free fragment is 32096
+               RAM used:   4 (0%) at main() level
+                           42 (3%) worst case
+               Stack used: 0 locations
+               Stack size: 31
+
+*
+0000:  GOTO   0278
+.................... #include <18F4520.h>
+.................... //////////// Standard Header file for the PIC18F4520 device ////////////////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... ////        (C) Copyright 1996, 2020 Custom Computer Services          ////
+.................... //// This source code may only be used by licensed users of the CCS C  ////
+.................... //// compiler.  This source code may only be distributed to other      ////
+.................... //// licensed users of the CCS C compiler.  No other use, reproduction ////
+.................... //// or distribution is permitted without written permission.          ////
+.................... //// Derivative programs created using this software in object code    ////
+.................... //// form are not restricted in any way.                               ////
+.................... ///////////////////////////////////////////////////////////////////////////
+.................... #device PIC18F4520
+0004:  CLRF   FF7
+0006:  ADDLW  14
+0008:  MOVWF  FF6
+000A:  MOVLW  00
+000C:  ADDWFC FF7,F
+000E:  TBLRD*+
+0010:  MOVF   FF5,W
+0012:  RETURN 0
+0014:  DATA C0,F9
+0016:  DATA A4,B0
+0018:  DATA 99,92
+001A:  DATA 82,F8
+001C:  DATA 80,90
+001E:  CLRF   FF7
+0020:  ADDLW  2E
+0022:  MOVWF  FF6
+0024:  MOVLW  00
+0026:  ADDWFC FF7,F
+0028:  TBLRD*+
+002A:  MOVF   FF5,W
+002C:  RETURN 0
+002E:  DATA 01,02
+0030:  DATA 04,08
+0032:  DATA 10,20
+0034:  DATA 40,80
+0036:  CLRF   FF7
+0038:  ADDLW  46
+003A:  MOVWF  FF6
+003C:  MOVLW  00
+003E:  ADDWFC FF7,F
+0040:  TBLRD*+
+0042:  MOVF   FF5,W
+0044:  RETURN 0
+0046:  DATA 01,00
+0048:  DATA 00,00
+004A:  DATA 0A,00
+004C:  DATA 00,00
+004E:  DATA 64,00
+0050:  DATA 00,00
+0052:  DATA E8,03
+0054:  DATA 00,00
+0056:  DATA 10,27
+0058:  DATA 00,00
+005A:  DATA A0,86
+005C:  DATA 01,00
+005E:  DATA 40,42
+0060:  DATA 0F,00
+0062:  DATA 80,96
+0064:  DATA 98,00
+0066:  BTFSC  FD8.1
+0068:  BRA    0070
+006A:  CLRF   FEA
+006C:  MOVLW  26
+006E:  MOVWF  FE9
+0070:  CLRF   00
+0072:  CLRF   01
+0074:  CLRF   02
+0076:  CLRF   03
+0078:  CLRF   26
+007A:  CLRF   27
+007C:  CLRF   28
+007E:  CLRF   29
+0080:  MOVF   25,W
+0082:  IORWF  24,W
+0084:  IORWF  23,W
+0086:  IORWF  22,W
+0088:  BZ    00E2
+008A:  MOVLW  20
+008C:  MOVWF  2A
+008E:  BCF    FD8.0
+0090:  RLCF   1E,F
+0092:  RLCF   1F,F
+0094:  RLCF   20,F
+0096:  RLCF   21,F
+0098:  RLCF   26,F
+009A:  RLCF   27,F
+009C:  RLCF   28,F
+009E:  RLCF   29,F
+00A0:  MOVF   25,W
+00A2:  SUBWF  29,W
+00A4:  BNZ   00B6
+00A6:  MOVF   24,W
+00A8:  SUBWF  28,W
+00AA:  BNZ   00B6
+00AC:  MOVF   23,W
+00AE:  SUBWF  27,W
+00B0:  BNZ   00B6
+00B2:  MOVF   22,W
+00B4:  SUBWF  26,W
+00B6:  BNC   00D6
+00B8:  MOVF   22,W
+00BA:  SUBWF  26,F
+00BC:  MOVF   23,W
+00BE:  BTFSS  FD8.0
+00C0:  INCFSZ 23,W
+00C2:  SUBWF  27,F
+00C4:  MOVF   24,W
+00C6:  BTFSS  FD8.0
+00C8:  INCFSZ 24,W
+00CA:  SUBWF  28,F
+00CC:  MOVF   25,W
+00CE:  BTFSS  FD8.0
+00D0:  INCFSZ 25,W
+00D2:  SUBWF  29,F
+00D4:  BSF    FD8.0
+00D6:  RLCF   00,F
+00D8:  RLCF   01,F
+00DA:  RLCF   02,F
+00DC:  RLCF   03,F
+00DE:  DECFSZ 2A,F
+00E0:  BRA    008E
+00E2:  MOVFF  26,FEF
+00E6:  MOVFF  27,FEC
+00EA:  MOVFF  28,FEC
+00EE:  MOVFF  29,FEC
+00F2:  RETURN 0
+.................... 
+.................... #list
+.................... 
+.................... #fuses HS,NOWDT,NOPROTECT,NOLVP
+.................... #use delay(crystal=20MHz)
+*
+0138:  CLRF   FEA
+013A:  MOVLW  16
+013C:  MOVWF  FE9
+013E:  MOVF   FEF,W
+0140:  BZ    015C
+0142:  MOVLW  06
+0144:  MOVWF  01
+0146:  CLRF   00
+0148:  DECFSZ 00,F
+014A:  BRA    0148
+014C:  DECFSZ 01,F
+014E:  BRA    0146
+0150:  MOVLW  7B
+0152:  MOVWF  00
+0154:  DECFSZ 00,F
+0156:  BRA    0154
+0158:  DECFSZ FEF,F
+015A:  BRA    0142
+015C:  GOTO   0270 (RETURN)
+.................... 
+.................... #define DS_PIN PIN_D2
+.................... #define SHCP_PIN PIN_D1
+.................... #define STCP_PIN PIN_D0
+.................... 
+.................... const unsigned char Code7Seg[] = {0xC0, 0xF9, 0xA4, 0xB0, 0x99, 0x92, 0x82, 0xF8, 0x80, 0x90};
+.................... const unsigned char CodeNumber[] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80};
+.................... const int32 powers[] = {1, 10, 100, 1000, 10000, 100000, 1000000, 10000000};
+.................... 
+.................... void init(unsigned char data){
+....................    output_low(SHCP_PIN);
+*
+00F4:  BCF    F95.1
+00F6:  BCF    F8C.1
+....................    for(int i=0; i<8; i++){
+00F8:  CLRF   18
+00FA:  MOVF   18,W
+00FC:  SUBLW  07
+00FE:  BNC   011E
+....................       output_bit(DS_PIN, (data & 0x80) != 0);
+0100:  MOVF   17,W
+0102:  ANDLW  80
+0104:  BNZ   010A
+0106:  BCF    F8C.2
+0108:  BRA    010C
+010A:  BSF    F8C.2
+010C:  BCF    F95.2
+....................       data <<= 1;
+010E:  BCF    FD8.0
+0110:  RLCF   17,F
+....................       output_high(SHCP_PIN);
+0112:  BCF    F95.1
+0114:  BSF    F8C.1
+....................       output_low(SHCP_PIN);
+0116:  BCF    F95.1
+0118:  BCF    F8C.1
+011A:  INCF   18,F
+011C:  BRA    00FA
+....................    }
+011E:  RETURN 0
+.................... }
+.................... 
+.................... void output(){
+....................    output_low(SHCP_PIN);
+0120:  BCF    F95.1
+0122:  BCF    F8C.1
+....................    delay_us(5);
+0124:  MOVLW  08
+0126:  MOVWF  00
+0128:  DECFSZ 00,F
+012A:  BRA    0128
+....................    output_high(STCP_PIN);
+012C:  BCF    F95.0
+012E:  BSF    F8C.0
+....................    output_low(STCP_PIN);
+0130:  BCF    F95.0
+0132:  BCF    F8C.0
+0134:  GOTO   026A (RETURN)
+.................... }
+.................... 
+.................... 
+.................... 
+.................... void Show_7Seg(int32 number){
+....................    int8 a[8];
+....................    int32 temp;
+....................    int i;
+....................    if (number > 99999999) number = 99999999;
+*
+0160:  MOVF   08,W
+0162:  SUBLW  04
+0164:  BC    0188
+0166:  XORLW  FF
+0168:  BNZ   017A
+016A:  MOVF   07,W
+016C:  SUBLW  F4
+016E:  BC    0188
+0170:  XORLW  FF
+0172:  BNZ   017A
+0174:  MOVF   06,W
+0176:  SUBLW  E0
+0178:  BC    0188
+017A:  MOVLW  05
+017C:  MOVWF  08
+017E:  MOVLW  F5
+0180:  MOVWF  07
+0182:  MOVLW  E0
+0184:  MOVWF  06
+0186:  SETF   05
+....................    for(i = 0; i < 8; i++){
+0188:  CLRF   15
+018A:  MOVF   15,W
+018C:  SUBLW  07
+018E:  BNC   0236
+....................       temp = number / powers[i];
+0190:  MOVF   15,W
+0192:  MULLW  04
+0194:  MOVF   FF3,W
+0196:  CLRF   03
+0198:  RCALL  0036
+019A:  MOVWF  00
+019C:  TBLRD*+
+019E:  MOVFF  FF5,01
+01A2:  TBLRD*+
+01A4:  MOVFF  FF5,02
+01A8:  TBLRD*+
+01AA:  MOVFF  FF5,03
+01AE:  MOVFF  03,19
+01B2:  MOVFF  02,18
+01B6:  MOVFF  01,17
+01BA:  MOVWF  16
+01BC:  BCF    FD8.1
+01BE:  MOVFF  08,21
+01C2:  MOVFF  07,20
+01C6:  MOVFF  06,1F
+01CA:  MOVFF  05,1E
+01CE:  MOVFF  03,25
+01D2:  MOVFF  02,24
+01D6:  MOVFF  01,23
+01DA:  MOVWF  22
+01DC:  RCALL  0066
+01DE:  MOVFF  03,14
+01E2:  MOVFF  02,13
+01E6:  MOVFF  01,12
+01EA:  MOVFF  00,11
+....................       a[i] = temp % 10;
+01EE:  CLRF   03
+01F0:  MOVF   15,W
+01F2:  ADDLW  09
+01F4:  MOVWF  01
+01F6:  MOVLW  00
+01F8:  ADDWFC 03,F
+01FA:  MOVFF  01,16
+01FE:  MOVFF  03,17
+0202:  BSF    FD8.1
+0204:  CLRF   FEA
+0206:  MOVLW  1A
+0208:  MOVWF  FE9
+020A:  MOVFF  14,21
+020E:  MOVFF  13,20
+0212:  MOVFF  12,1F
+0216:  MOVFF  11,1E
+021A:  CLRF   25
+021C:  CLRF   24
+021E:  CLRF   23
+0220:  MOVLW  0A
+0222:  MOVWF  22
+0224:  RCALL  0066
+0226:  MOVFF  17,FEA
+022A:  MOVFF  16,FE9
+022E:  MOVFF  1A,FEF
+0232:  INCF   15,F
+0234:  BRA    018A
+....................    }
+....................    for (i = 0; i < 8; i++){
+0236:  CLRF   15
+0238:  MOVF   15,W
+023A:  SUBLW  07
+023C:  BNC   0274
+....................       init(CodeNumber[i]);
+023E:  CLRF   03
+0240:  MOVF   15,W
+0242:  RCALL  001E
+0244:  MOVWF  16
+0246:  MOVWF  17
+0248:  RCALL  00F4
+....................       init(Code7Seg[a[7-i]]);
+024A:  MOVLW  07
+024C:  BSF    FD8.0
+024E:  SUBFWB 15,W
+0250:  CLRF   03
+0252:  ADDLW  09
+0254:  MOVWF  FE9
+0256:  MOVLW  00
+0258:  ADDWFC 03,W
+025A:  MOVWF  FEA
+025C:  CLRF   03
+025E:  MOVF   FEF,W
+0260:  RCALL  0004
+0262:  MOVWF  16
+0264:  MOVWF  17
+0266:  RCALL  00F4
+....................       output();
+0268:  BRA    0120
+....................       delay_ms(1);
+026A:  MOVLW  01
+026C:  MOVWF  16
+026E:  BRA    0138
+0270:  INCF   15,F
+0272:  BRA    0238
+....................    }
+0274:  GOTO   029C (RETURN)
+.................... }
+.................... 
+.................... void main(){
+0278:  CLRF   FF8
+027A:  BCF    FD0.7
+027C:  MOVF   FC1,W
+027E:  ANDLW  C0
+0280:  IORLW  0F
+0282:  MOVWF  FC1
+0284:  MOVLW  07
+0286:  MOVWF  FB4
+....................    set_tris_d(0);
+0288:  MOVLW  00
+028A:  MOVWF  F95
+....................    while(TRUE){
+....................       Show_7Seg(92012345);
+028C:  MOVLW  05
+028E:  MOVWF  08
+0290:  MOVLW  7B
+0292:  MOVWF  07
+0294:  SETF   06
+0296:  MOVLW  39
+0298:  MOVWF  05
+029A:  BRA    0160
+029C:  BRA    028C
+....................    }
+.................... }
+029E:  SLEEP 
+
+Configuration Fuses:
+   Word  1: C200   HS FCMEN IESO
+   Word  2: 1E1E   PUT BROWNOUT BORV21 NOWDT WDT32768
+   Word  3: 8700   CCP2C1 PBADEN LPT1OSC MCLR
+   Word  4: 0081   STVREN NOLVP NOXINST NODEBUG
+   Word  5: C00F   NOPROTECT NOCPB NOCPD
+   Word  6: E00F   NOWRT NOWRTC NOWRTB NOWRTD
+   Word  7: 400F   NOEBTR NOEBTRB

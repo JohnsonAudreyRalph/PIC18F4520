@@ -1,0 +1,58 @@
+#include <18F4520.h>
+#fuses HS,NOWDT,NOPROTECT,NOLVP
+#use delay(clock=20000000)
+
+#define DS_PIN PIN_D2
+#define SHCP_PIN PIN_D1
+#define STCP_PIN PIN_D0
+const unsigned char Code7Seg[] = {0xC0, 0xF9, 0xA4, 0xB0, 0x99, 0x92, 0x82, 0xF8, 0x80, 0x90};
+const unsigned char CodeNumber[] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40, 0x80};
+
+void init(unsigned int data){
+   OUTPUT_LOW(SHCP_PIN);
+   for(int i=0;i<=7;i++){
+      if((data & 0x80)==0) OUTPUT_LOW(DS_PIN);
+      else OUTPUT_HIGH(DS_PIN);
+      data=data<<1;
+      OUTPUT_HIGH(SHCP_PIN);
+      OUTPUT_LOW(SHCP_PIN);
+   }
+}
+
+void output(){
+   OUTPUT_LOW(SHCP_PIN);
+   delay_us(5);
+   OUTPUT_HIGH(STCP_PIN);
+   OUTPUT_LOW(STCP_PIN);
+}
+
+int32 power(int base, int exp) {
+   int32 result = 1;
+   while (exp > 0) {
+      result *= base;
+      exp--;
+   }
+   return result;
+}
+
+void Show_7Seg(int32 number){
+   int8 a[8];
+   int32 temp;
+   int i;
+   for(i = 0; i < 8; i++){
+      temp = number/power(10,i);
+      a[i] = temp%10;
+   }
+   for (i = 0; i < 8; i++){
+      init(CodeNumber[i]);
+      init(Code7Seg[a[7-i]]);
+      output();
+      delay_ms(1);
+   }
+}
+
+void main(){
+   while(TRUE){
+      Show_7Seg(20122001);
+   }
+}
